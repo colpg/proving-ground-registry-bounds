@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Problems.cut_vdw_2_5_by_prefix",
+  "solution_module": "Cuts.vdw_2_5_by_prefix",
+  "theorem_names": [
+    "Bounds.cut_vdw_2_5_by_prefix",
+    "Bounds.cut_vdw_2_5_split_prefix",
+    "Bounds.cut_vdw_2_5_case_eq_prefix"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
