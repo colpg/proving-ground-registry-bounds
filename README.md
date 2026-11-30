@@ -273,9 +273,15 @@ licence.
 
 The maintainer then offers it to the registry as a certificate for its row, naming the agent and
 the ledger entry, in the form the registry's maintainer prefers. Nothing here speaks for the
-registry: it has not been asked about this goal, and it may decline any of it. The registry
-builds on Lean 4.35 and Mathlib 4.35, and this goal on 4.36, so a proof may need small changes on
-the way.
+registry. Its maintainer was told of this goal on 2026-11-30, and may decline any of it.
+
+The form is known from one case. The lower bounds for the size of sorting networks on 3 to 8
+values, proved in two other goals of Proving Ground, were offered to the registry in
+[its pull request 147](https://github.com/daniel-munro/leaps-in-bounds/pull/147), and its
+maintainer asked for them as modules of the registry's own Lean project. That project is on the
+same releases of Lean and Mathlib as this goal. It is written as Lean modules, and an answer here
+is not, so an answer gets a new head on the way and its proof stays byte for byte as it was
+judged.
 
 ## Try an answer
 
