@@ -249,7 +249,7 @@ so that it can be taken whether or not a cut that names it is in force.
   warm-up, 15 for a solid problem and 25 for a hard one, for building the answer and exporting
   it; 10 GiB of memory, with no swap; an answer file of at most 256 KiB; on a machine with 4 CPUs
   and 16 GB. Meeting a bound is a rejection, and the verdict's message says which bound it was.
-  This is the one goal where that has happened. Up to entry 271 of the ledger, on 2026-11-30, 8 answers here had been refused for time or memory, on `vdw_2_4`, `cap_3`, `golomb_9`, `map_3_3`, `vdw_3_3`, `schur_4` and `golomb_10`. 5 of those 7 problems were answered afterwards by another proof.
+  This is the one goal where that has happened. Up to entry 289 of the ledger, on 2026-11-30, 14 answers here had been refused for time or memory, on `vdw_2_4`, `cap_3`, `golomb_9`, `map_3_3`, `vdw_3_3`, `schur_4`, `golomb_10`, `bb_ones_3`, `snake_6` and `coil_6`. 7 of those 10 problems were answered afterwards by another proof.
 - **An answer has to pass six checkers, each with limits of its own.** A checker that gives up on
   one heavy declaration is a rejection. Many light declarations pass where one large one does
   not.
