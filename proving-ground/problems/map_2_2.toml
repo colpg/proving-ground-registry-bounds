@@ -1,0 +1,14 @@
+id = "map_2_2"
+kind = "settle"
+theorem = "Bounds.map_2_2"
+statement = "Bounds.map_2_2.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A folding is a bijection from the cells to the levels of the stack in which no two creases on the same edge cross. `count` is `Nat.card` of those bijections. The bound says that there are at most N of them, and the literature gives N as the exact number. The registry lists this bound as known from the literature (its source key is `lunnon-1971`, dated 1971) and as having no Lean certificate; on 2026-11-30 it had no upper bound with a certificate for this constant. There are 24 orders of four cells. The maintainer of this goal has not proved it. A refutation is an answer too: it would mean that the registry's formal statement and the literature differ, and it would be reported to the registry."
+
+[source]
+id = "Leaps in Bounds, map-folding-2-2: upper bound 8, from the literature. Statement file Folding.lean at 61b591e"
+address = "https://leapsinbounds.org/constants/map-folding-2-2/"
+in_words = "A map of 2 by 2 cells can be folded in at most 8 ways."

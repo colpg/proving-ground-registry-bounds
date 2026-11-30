@@ -1,0 +1,14 @@
+id = "stamp_8"
+kind = "settle"
+theorem = "Bounds.stamp_8"
+statement = "Bounds.stamp_8.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A folding is a bijection from the cells to the levels of the stack in which no two creases on the same edge cross. `count` is `Nat.card` of those bijections. The bound says that there are at most N of them, and the literature gives N as the exact number. The registry lists this bound as known from the literature (its source key is `sade-1949`, dated 1949) and as having no Lean certificate; on 2026-11-30 it had no upper bound with a certificate for this constant. There are 40,320 orders of eight cells. The registry holds Lean proofs for strips of 4 to 7 stamps. The maintainer of this goal has not proved it. A refutation is an answer too: it would mean that the registry's formal statement and the literature differ, and it would be reported to the registry."
+
+[source]
+id = "Leaps in Bounds, stamp-folding-8: upper bound 1392, from the literature. Statement file Folding.lean at 61b591e"
+address = "https://leapsinbounds.org/constants/stamp-folding-8/"
+in_words = "A strip of 8 stamps can be folded in at most 1392 ways."

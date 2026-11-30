@@ -1,0 +1,14 @@
+id = "depth_mono"
+kind = "settle"
+theorem = "Bounds.depth_mono"
+statement = "Bounds.depth_mono.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A network is a list of pairs of wires, written either way round, and the smaller value goes to the lower-numbered wire. The values are a function on all natural numbers; only the wires below n are asked about. `depth` puts each comparator one step after the later of the last comparators on its two wires. This statement is the maintainer's, and no row of the registry: it is a general statement from which rows follow. The maintainer believes it and has not proved it in Lean. The usual argument puts a value on the last wire that is at least as large as all the others, so that no comparator moves it, and drops the comparators that touch that wire. What is left sorts n values, and by the way `depth` is defined it is no deeper. A refutation is an answer too."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of SortingNetwork.lean of Leaps in Bounds at 61b591e"
+address = "https://github.com/daniel-munro/leaps-in-bounds/blob/61b591eaa221eabedceba0a0889420af3fd02c32/formal/LeapsInBounds/Statements/SortingNetwork.lean"
+in_words = "If every sorting network on n values has depth at least L, then so has every sorting network on n + 1 values."

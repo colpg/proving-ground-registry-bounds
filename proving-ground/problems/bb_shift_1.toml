@@ -1,0 +1,14 @@
+id = "bb_shift_1"
+kind = "settle"
+theorem = "Bounds.bb_shift_1"
+statement = "Bounds.bb_shift_1.Statement"
+level = "warm-up"
+places = 1
+uses = []
+fidelity = "unreviewed"
+note = "A machine has states Fin n and the symbols false (blank) and true, on a tape infinite both ways. The halting transition also writes and moves, and counts as a step. The machine may start in any of its states. `ones` counts the cells that hold true; it is defined as the size of a set of integers and is not computable as written. The registry lists this bound as known from the literature (the registry calls it trivial and reads it from its source `ludewig-schult-wankmuller-1983`) and as having no Lean certificate; on 2026-11-30 it had no upper bound with a certificate for this constant. A machine with one state that does not halt at once reads a blank again at every step. The maintainer of this goal has not proved it. A refutation is an answer too: it would mean that the registry's formal statement and the literature differ, and it would be reported to the registry."
+
+[source]
+id = "Leaps in Bounds, busy-beaver-shift-1: upper bound 1, from the literature. Statement file BusyBeaver.lean at 61b591e"
+address = "https://leapsinbounds.org/constants/busy-beaver-shift-1/"
+in_words = "A Turing machine with 1 state that halts on a blank tape does so within 1 step."

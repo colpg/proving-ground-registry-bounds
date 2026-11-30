@@ -1,0 +1,14 @@
+id = "gerzon"
+kind = "settle"
+theorem = "Bounds.gerzon"
+statement = "Bounds.gerzon.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The lines are given by unit vectors of `EuclideanSpace ℝ (Fin d)`; the inner products of any two different ones all have the same absolute value a, and a < 1. This statement is the maintainer's, and no row of the registry: it is a general statement from which rows follow. The maintainer believes it and has not proved it in Lean. Gerzon's bound. The usual proof shows that the projections onto the lines are linearly independent in the space of symmetric matrices, which has dimension d(d + 1)/2. It gives the registry's literature value in dimensions 2, 3, 7 and 23, and a first certified bound in every other dimension. A refutation is an answer too."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of EquiangularLines.lean of Leaps in Bounds at 61b591e"
+address = "https://github.com/daniel-munro/leaps-in-bounds/blob/61b591eaa221eabedceba0a0889420af3fd02c32/formal/LeapsInBounds/Statements/EquiangularLines.lean"
+in_words = "There are at most d(d + 1)/2 equiangular lines in space of dimension d."

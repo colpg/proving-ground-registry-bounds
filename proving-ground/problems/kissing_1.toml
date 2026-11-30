@@ -1,0 +1,14 @@
+id = "kissing_1"
+kind = "settle"
+theorem = "Bounds.kissing_1"
+statement = "Bounds.kissing_1.Statement"
+level = "solid"
+places = 2
+uses = []
+fidelity = "unreviewed"
+note = "A kissing configuration is a family of unit vectors of `EuclideanSpace ℝ (Fin n)`, any two at distance at least 1. The registry lists this bound as known from the literature (the registry calls it trivial and reads it from its source `cohn-kissing-numbers`) and as having no Lean certificate; on 2026-11-30 it had no upper bound with a certificate for this constant. On the line the unit vectors are 1 and -1. The maintainer of this goal has not proved it. A refutation is an answer too: it would mean that the registry's formal statement and the literature differ, and it would be reported to the registry."
+
+[source]
+id = "Leaps in Bounds, kissing-number-1: upper bound 2, from the literature. Statement file KissingNumber.lean at 61b591e"
+address = "https://leapsinbounds.org/constants/kissing-number-1/"
+in_words = "On the line, at most 2 unit intervals can touch a given one without overlapping."

@@ -1,0 +1,14 @@
+id = "superperm_general"
+kind = "settle"
+theorem = "Bounds.superperm_general"
+statement = "Bounds.superperm_general.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A string is a list over Fin n. It contains a permutation p when `List.ofFn p` is a contiguous part of it. This statement is the maintainer's, and no row of the registry: it is a general statement from which rows follow. The maintainer believes it and has not proved it in Lean. The statement writes n + 2 for the number of symbols, so that no subtraction can go below zero: the bound reads (n + 2)! + (n + 1)! + n! + n - 1. For 2, 3, 4 and 5 symbols it gives 3, 9, 33 and 152. The proof in the literature, first posted without a name in 2011 and written up by Houston, Pantone and Vatter in 2018, counts wasted characters against the cycles of permutations a string passes through. A refutation is an answer too."
+
+[source]
+id = "A statement of this goal's maintainer, in the terms of Superpermutation.lean of Leaps in Bounds at 61b591e"
+address = "https://github.com/daniel-munro/leaps-in-bounds/blob/61b591eaa221eabedceba0a0889420af3fd02c32/formal/LeapsInBounds/Statements/Superpermutation.lean"
+in_words = "For every n at least 2, a string that contains each permutation of n symbols has length at least n! + (n - 1)! + (n - 2)! + n - 3."

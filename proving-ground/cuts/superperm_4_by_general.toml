@@ -1,0 +1,4 @@
+id = "superperm_4_by_general"
+parent = "superperm_4"
+children = ["superperm_general"]
+theorem = "Bounds.superperm_4_by_general"

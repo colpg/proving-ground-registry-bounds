@@ -1,0 +1,4 @@
+id = "equi_7_by_gerzon"
+parent = "equi_7"
+children = ["gerzon"]
+theorem = "Bounds.equi_7_by_gerzon"

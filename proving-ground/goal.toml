@@ -1,0 +1,12 @@
+title = "Known bounds with no Lean proof in the registry Leaps in Bounds: small cases from thirteen families"
+licence = "Apache-2.0"
+statements = "Bounds.Statements"
+# Every row of the registry that is a problem here. The three general statements are not roots.
+roots = ["depth_3", "depth_4", "depth_5", "depth_6", "depth_7", "depth_8", "depth_9", "depth_10", "golomb_7", "golomb_8", "golomb_9", "golomb_10", "golomb_11", "snake_2", "snake_3", "snake_4", "snake_5", "snake_6", "coil_3", "coil_4", "coil_5", "coil_6", "schur_4", "vdw_2_3", "vdw_3_3", "vdw_2_4", "vdw_4_3", "vdw_2_5", "cap_2", "cap_3", "cap_4", "superperm_3", "superperm_4", "superperm_5", "bb_shift_1", "bb_ones_1", "bb_shift_2", "bb_ones_2", "bb_shift_3", "bb_ones_3", "stamp_8", "map_2_2", "map_2_3", "map_3_3", "ramsey_3_6", "kissing_1", "kissing_2", "equi_2", "equi_3", "equi_7", "equi_23", "isosceles_1", "isosceles_2"]
+permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]
+may_import = ["Bounds", "Mathlib"]
+# None of these bounds is new: each is in the literature. An accepted answer is a formalisation, and it is
+# offered to the registry as a certificate for the bound, in the form the registry's maintainer prefers.
+report_to = [
+  { kind = "registry", address = "https://github.com/daniel-munro/leaps-in-bounds" },
+]

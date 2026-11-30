@@ -1,0 +1,29 @@
+name = "registry_bounds_goal"
+# A bare `lake build` builds only the statements. Answers are built by tools/build.sh, inside a
+# sandbox, because an answer can run code while it builds.
+defaultTargets = ["Bounds"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# The registry's statements, copied unchanged from its repository.
+[[lean_lib]]
+name = "LeapsInBounds"
+globs = ["LeapsInBounds.+"]
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Problems"
+globs = ["Problems.+"]
+
+[[lean_lib]]
+name = "Proofs"
+globs = ["Proofs.+"]
+
+[[lean_lib]]
+name = "Cuts"
+globs = ["Cuts.+"]

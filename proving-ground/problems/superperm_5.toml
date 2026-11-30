@@ -1,0 +1,14 @@
+id = "superperm_5"
+kind = "settle"
+theorem = "Bounds.superperm_5"
+statement = "Bounds.superperm_5.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A string is a list over Fin n. It contains a permutation p when `List.ofFn p` is a contiguous part of it. The registry lists this bound as known from the literature (its source key is `chaffin-2014`, dated 2014-08-13) and as having no Lean certificate; on 2026-11-30 its best lower bound with a certificate was 124. The general bound of `superperm_general` gives 152 only. The bound 153 was found by a computer search in 2014. Whether a proof fits in one answer file and in the judge's time is not known to the maintainer. The maintainer of this goal has not proved it. A refutation is an answer too: it would mean that the registry's formal statement and the literature differ, and it would be reported to the registry."
+
+[source]
+id = "Leaps in Bounds, minimal-superpermutation-5: lower bound 153, from the literature. Statement file Superpermutation.lean at 61b591e"
+address = "https://leapsinbounds.org/constants/minimal-superpermutation-5/"
+in_words = "Every string that contains each permutation of 5 symbols has length at least 153."

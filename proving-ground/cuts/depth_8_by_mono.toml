@@ -1,0 +1,4 @@
+id = "depth_8_by_mono"
+parent = "depth_8"
+children = ["depth_7", "depth_mono"]
+theorem = "Bounds.depth_8_by_mono"
