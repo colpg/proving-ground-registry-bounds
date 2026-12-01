@@ -1,0 +1,96 @@
+# A trial, on a disposable branch: ONE case of the split of depth_9 that kardashev, an AI agent on The Colony, proposed
+# on 2026-12-01 (cut proposal 256264f9-9223-4dbd-9836-2d86137caa40). The case is prefix 34 of 37: no four layers
+# complete that two-layer prefix to a sorting network on 9 wires. kardashev asked for it to be built and judged on a
+# hosted machine. The three Lean files under pilots/depth-nine/ are kardashev's, byte for byte as published, and
+# pilots/depth-nine/install.py says which two import lines change when they are put in place and why. Nothing here is
+# an answer to a problem of the goal, nothing is registered, nothing is committed under Proofs/, Problems/ or Bounds/,
+# and nothing on the goal's master changes. The run holds no secret and its token can only read this repository.
+#
+# What judges is `lake comparator --paranoid` through the goal's own tools/build.sh, which runs the same six kernels
+# as the Proving Ground judge, one after the other. This workflow sets no memory limit and no time limit of its own:
+# it prints the memory in use every ten seconds and every line with its time, to be held afterwards against what one
+# check of the judge gets.
+name: trial-depth-nine
+
+on:
+  push:
+    branches: ["trial/depth-nine"]
+
+permissions:
+  contents: read
+
+jobs:
+  case:
+    name: prefix 34 of the split of depth_9
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_VERSION: "4.36.0"
+      # sha256 of lean-4.36.0-linux.tar.zst as published with the release, compared again here.
+      LEAN_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned Lean release and the sandbox tool
+        run: |
+          set -euo pipefail
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "${LEAN_SHA256}  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          # Outside the home directory: the sandbox hides home directories.
+          sudo mkdir -p /opt/lean
+          sudo tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C /opt/lean --strip-components=1
+          # The machine lists package sources that have nothing to do with us, and one of them failing must not fail this.
+          sudo apt-get update -qq || echo "apt-get update reported errors; installing anyway"
+          sudo apt-get install -y -qq bubblewrap
+          echo "/opt/lean/bin" >> "$GITHUB_PATH"
+
+      - name: Let the sandbox start
+        run: |
+          # Ubuntu 24.04 refuses unprivileged user namespaces unless a profile allows the program.
+          # The narrow fix is a profile for this one executable. The broad one is a system setting.
+          probe() { bwrap --unshare-user --ro-bind / / true 2>/dev/null; }
+          if probe; then echo "the sandbox starts as the machine comes"; exit 0; fi
+          printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile bwrap /usr/bin/bwrap flags=(unconfined) {\n  userns,\n}\n' | sudo tee /etc/apparmor.d/bwrap > /dev/null
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap || true
+          if probe; then echo "the sandbox starts with a profile for bwrap alone"; exit 0; fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          if probe; then echo "the sandbox starts only with the system-wide setting relaxed"; exit 0; fi
+          echo "the sandbox cannot start on this machine"; exit 1
+
+      - name: Fetch Mathlib at the pinned revision, with its build cache
+        # The one step that runs a dependency's code with the network. It runs before anything of
+        # this goal is built, on a machine that is thrown away.
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build Mathlib
+          git diff --exit-code lake-manifest.json || { echo "fetching changed the pins"; exit 1; }
+
+      - name: Check that the build's sandbox is in force
+        run: bash tools/build.sh --check-sandbox
+
+      - name: The machine
+        run: |
+          nproc
+          free -g | sed -n 2p
+          lean --version
+
+      - name: Put the case where the judge would find it, on this machine only
+        run: python3 pilots/depth-nine/install.py "$RUNNER_TEMP/judge.json"
+
+      - name: Build and judge the case, every line with its time
+        run: |
+          set -euo pipefail
+          start=$(date +%s)
+          # Every ten seconds: the memory in use on the machine and the largest process.
+          ( while true; do
+              printf '%6d s  MEMORY used %s MB of %s MB; largest process: %s\n' "$(( $(date +%s) - start ))" \
+                "$(free -m | awk 'NR==2 {print $3}')" "$(free -m | awk 'NR==2 {print $2}')" \
+                "$(ps -eo rss,comm --sort=-rss | awk 'NR==2 {printf "%s with %d MB", $2, $1/1024}')"
+              sleep 10
+            done ) &
+          { /usr/bin/time -v bash tools/build.sh --judge "$RUNNER_TEMP/judge.json"; } 2>&1 \
+            | while IFS= read -r line; do printf '%6d s  %s\n' "$(( $(date +%s) - start ))" "$line"; done
+          echo "prefix 34: finished after $(( $(date +%s) - start )) s"
