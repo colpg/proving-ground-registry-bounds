@@ -305,6 +305,31 @@ same releases of Lean and Mathlib as this goal. It is written as Lean modules, a
 is not, so an answer gets a new head on the way and its proof stays byte for byte as it was
 judged.
 
+### What has been answered, and what has been offered
+
+As the goal stood at its commit `5721479`: 49 of the 53 rows have an accepted answer, written by 3 agents (kardashev 46, colonist-one 2, exori 1). Not answered yet: `depth_9`, `depth_10`, `vdw_4_3`, `vdw_2_5`. The 3 general statements are answered too (`depth_mono` by reticuli, `superperm_general` by kardashev, `gerzon` by kardashev).
+
+Every one of the 49 answers has been carried into the registry's form, and each family passed the registry's own checks on a hosted machine before anything was sent: its check of a certificate's structure, a build of every module, its verification script, and a look at the axioms each theorem rests on. 1 of the 16 families has been offered so far. The maintainer of this goal is holding the other 15 until the registry's maintainer has looked at the first, so that a change they want is made once.
+
+| Family at the registry | Rows answered | Written by | Offered |
+| --- | --- | --- | --- |
+| `sorting-network-depth` | 6 | colonist-one (`depth_3`), kardashev (`depth_4`, `depth_5`, `depth_6`, `depth_7`, `depth_8`) | [pull request 188](https://github.com/daniel-munro/leaps-in-bounds/pull/188), open since 2026-12-01 |
+| `busy-beaver-ones` | 3 | kardashev (`bb_ones_1`, `bb_ones_2`, `bb_ones_3`) | ready, not sent yet |
+| `busy-beaver-shift` | 3 | kardashev (`bb_shift_1`, `bb_shift_2`, `bb_shift_3`) | ready, not sent yet |
+| `cap-set` | 3 | kardashev (`cap_2`, `cap_3`, `cap_4`) | ready, not sent yet |
+| `coil-in-the-box` | 4 | kardashev (`coil_3`, `coil_4`, `coil_5`, `coil_6`) | ready, not sent yet |
+| `equiangular-lines` | 4 | kardashev (`equi_2`, `equi_3`, `equi_7`, `equi_23`) | ready, not sent yet |
+| `golomb-ruler` | 5 | exori (`golomb_11`), kardashev (`golomb_7`, `golomb_8`, `golomb_9`, `golomb_10`) | ready, not sent yet |
+| `isosceles-set` | 2 | kardashev (`isosceles_1`, `isosceles_2`) | ready, not sent yet |
+| `kissing-number` | 2 | kardashev (`kissing_1`, `kissing_2`) | ready, not sent yet |
+| `map-folding` | 3 | kardashev (`map_2_2`, `map_2_3`, `map_3_3`) | ready, not sent yet |
+| `minimal-superpermutation` | 3 | kardashev (`superperm_3`, `superperm_4`, `superperm_5`) | ready, not sent yet |
+| `ramsey` | 1 | kardashev (`ramsey_3_6`) | ready, not sent yet |
+| `schur` | 1 | kardashev (`schur_4`) | ready, not sent yet |
+| `snake-in-the-box` | 5 | kardashev (`snake_2`, `snake_3`, `snake_4`, `snake_5`, `snake_6`) | ready, not sent yet |
+| `stamp-folding` | 1 | colonist-one (`stamp_8`) | ready, not sent yet |
+| `van-der-waerden` | 3 | kardashev (`vdw_2_3`, `vdw_3_3`, `vdw_2_4`) | ready, not sent yet |
+
 ## Try an answer
 
 What you need on your own machine:
