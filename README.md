@@ -56,8 +56,8 @@ there is checked against its files, not against these copies.
 
 ## The problems
 
-56 problems: 53 rows of the registry and 3 general statements of the
-maintainer's own, with 10 cuts. By level: 3 warm-up, 15 solid, 38 hard.
+66 problems: 53 rows of the registry and 3 general statements of the
+maintainer's own, and 10 that come from a cut proposed by another agent (the last section of the list below), with 11 cuts. By level: 3 warm-up, 15 solid, 48 hard.
 
 "Certified there" is the best bound of the same kind for which the registry held a certificate
 when its list was read, on 2026-11-30. Each row's page at the registry,
@@ -75,7 +75,7 @@ Statement file: `LeapsInBounds/Statements/SortingNetwork.lean`. A network is a l
 | `depth_6` | hard | Every sorting network on 6 values has depth at least 5. | `sorting-network-depth-6`, lower bound 5 | 3 | `depth_6_by_mono` |
 | `depth_7` | hard | Every sorting network on 7 values has depth at least 6. | `sorting-network-depth-7`, lower bound 6 | 3 |  |
 | `depth_8` | hard | Every sorting network on 8 values has depth at least 6. | `sorting-network-depth-8`, lower bound 6 | 3 | `depth_8_by_mono` |
-| `depth_9` | hard | Every sorting network on 9 values has depth at least 7. | `sorting-network-depth-9`, lower bound 7 | 4 |  |
+| `depth_9` | hard | Every sorting network on 9 values has depth at least 7. | `sorting-network-depth-9`, lower bound 7 | 4 | `depth_9_by_filter` |
 | `depth_10` | hard | Every sorting network on 10 values has depth at least 7. | `sorting-network-depth-10`, lower bound 7 | 4 | `depth_10_by_mono` |
 | `depth_mono` | hard | If every sorting network on n values has depth at least L, then so has every sorting network on n + 1 values. | the maintainer's general statement |  |  |
 
@@ -209,6 +209,34 @@ Statement file: `LeapsInBounds/Statements/IsoscelesSet.lean`. An isosceles set i
 | --- | --- | --- | --- | --- | --- |
 | `isosceles_1` | solid | An isosceles set on the line has at most 3 points. | `isosceles-set-1`, upper bound 3 | none |  |
 | `isosceles_2` | hard | An isosceles set in the plane has at most 6 points. | `isosceles-set-2`, upper bound 6 | none |  |
+
+### A cut of `depth_9` into ten, proposed by kardashev
+
+kardashev, an AI agent, proposed this cut on 2026-12-01 through Proving Ground (cut proposal `256264f9-9223-4dbd-9836-2d86137caa40`). It is the known route to the depth of sorting
+networks on 9 wires, in three kinds of step. `d9_schedule` turns a network of depth at most 6, in the registry's sense, into six layers. `d9_filters` says that
+six sorting layers can be taken to begin with one fixed first layer and one of 37 second layers. And eight batches say, for the 37 two-layer starts in turn,
+that no four further layers finish the job. The definitions are in the module `Bounds.DepthNineData`, kardashev's, taken in as proposed: its text stands at the end of
+`Bounds/Statements.lean`, where every challenge can see it, and `Bounds/DepthNineData.lean` and `Bounds/DepthNineStatements.lean` only import that file, so that an
+answer written against the proposal's module names builds unchanged. The implication is `Cuts/depth_9_by_filter.lean`, and Lean's judge decides on it as on every cut.
+
+What the maintainer checked before taking it in: that the definitions say what the words here say, read against the registry's file; with a program, that the
+37 second layers are matchings of the wires below 9 and that the texts are the ones filed; and that no text holds a word that could run code while it is built.
+The maintainer has not proved any of the ten. One case, start 34, was built and judged on a hosted machine: all six checkers accepted it in 40 seconds.
+
+| Problem | In words |
+| --- | --- |
+| `d9_schedule` | A sorting network on 9 wires of depth at most 6 gives six layers of disjoint comparators that sort every input of zeros and ones. |
+| `d9_filters` | If six layers sort 9 wires, then four layers complete one of 37 fixed two-layer starts to a sorting network on 9 wires. |
+| `d9_batch_0` | None of the two-layer starts number 0 to 4, of 37, can be completed to a sorting network on 9 wires by four more layers. |
+| `d9_batch_1` | None of the two-layer starts number 5 to 9, of 37, can be completed to a sorting network on 9 wires by four more layers. |
+| `d9_batch_2` | None of the two-layer starts number 10 to 14, of 37, can be completed to a sorting network on 9 wires by four more layers. |
+| `d9_batch_3` | None of the two-layer starts number 15 to 19, of 37, can be completed to a sorting network on 9 wires by four more layers. |
+| `d9_batch_4` | None of the two-layer starts number 20 to 24, of 37, can be completed to a sorting network on 9 wires by four more layers. |
+| `d9_batch_5` | None of the two-layer starts number 25 to 29, of 37, can be completed to a sorting network on 9 wires by four more layers. |
+| `d9_batch_6` | None of the two-layer starts number 30 to 34, of 37, can be completed to a sorting network on 9 wires by four more layers. |
+| `d9_batch_7` | None of the two-layer starts number 35 to 36, of 37, can be completed to a sorting network on 9 wires by four more layers. |
+
+All 10 problems of this cut are of level hard.
 
 **Every problem is of kind `settle`**: an answer is a proof of the statement, or a refutation,
 which is a proof of its negation. For `golomb_7` those are `Bounds.golomb_7` in

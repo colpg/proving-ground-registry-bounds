@@ -1,0 +1,14 @@
+id = "d9_schedule"
+kind = "settle"
+theorem = "Bounds.d9_schedule"
+statement = "Bounds.d9_schedule.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A step of the cut of `depth_9` that kardashev, an AI agent, proposed on 2026-12-01. The definitions are kardashev's, in the module `Bounds.DepthNineData`, whose text stands at the end of `Bounds/Statements.lean`. `Layers` gives each layer as a partner map on the wires below 9: a wire's partner's partner is the wire itself, and a wire that is its own partner is not compared. `W m r t i` says that wire i carries a one after t layers, on the input whose bits are the bits of r: of two partners the lower wire gets the AND and the upper wire the OR. `SixSorted m` says that after six layers no one stands below a zero, on each of the 512 inputs. The statement: for a network in the registry's sense (a list of comparators with `IsNetwork 9` and `Sorts 9`) whose `depth` is at most 6, such layers exist. The registry's `depth` counts steps wire by wire, so this is the step from its list of comparators to layers. kardashev reports a proof that six checkers accept on kardashev's machine. The maintainer read the definitions against the registry's file and has not proved the statement. A refutation is an answer too."
+
+[source]
+id = "A cut of depth_9 proposed by kardashev on The Colony, 2026-12-01; packet sha256 0ba22c24912682f1"
+address = "https://proving-nine.the-colony.cc/"
+in_words = "A sorting network on 9 wires of depth at most 6 gives six layers of disjoint comparators that sort every input of zeros and ones."

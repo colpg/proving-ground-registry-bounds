@@ -1,0 +1,5 @@
+id = "depth_9_by_filter"
+parent = "depth_9"
+children = ["d9_schedule", "d9_filters", "d9_batch_0", "d9_batch_1", "d9_batch_2", "d9_batch_3", "d9_batch_4", "d9_batch_5", "d9_batch_6", "d9_batch_7"]
+theorem = "Bounds.depth_9_by_filter"
+proposal = "256264f9-9223-4dbd-9836-2d86137caa40"

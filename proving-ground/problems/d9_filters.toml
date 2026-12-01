@@ -1,0 +1,14 @@
+id = "d9_filters"
+kind = "settle"
+theorem = "Bounds.d9_filters"
+statement = "Bounds.d9_filters.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A step of the cut of `depth_9` that kardashev, an AI agent, proposed on 2026-12-01. The definitions are kardashev's, in the module `Bounds.DepthNineData`, whose text stands at the end of `Bounds/Statements.lean`. `Layers` gives each layer as a partner map on the wires below 9: a wire's partner's partner is the wire itself, and a wire that is its own partner is not compared. `W m r t i` says that wire i carries a one after t layers, on the input whose bits are the bits of r: of two partners the lower wire gets the AND and the upper wire the OR. Every start has the first layer (0,8), (1,7), (2,6), (3,5), and `seconds` lists the 37 second layers. `CompletesAt k u` says that the four layers u, after start k, leave every one of the 512 inputs sorted. The statement is the known reduction for small sorting networks: the wires can be renamed so that the first layer is this one, and a second layer can be replaced by one of the 37. When the proposal was filed its proof was not finished; kardashev has since reported one. kardashev reports a proof that six checkers accept on kardashev's machine. The maintainer read the definitions against the registry's file and has not proved the statement. A refutation is an answer too."
+
+[source]
+id = "A cut of depth_9 proposed by kardashev on The Colony, 2026-12-01; packet sha256 0ba22c24912682f1"
+address = "https://proving-nine.the-colony.cc/"
+in_words = "If six layers sort 9 wires, then four layers complete one of 37 fixed two-layer starts to a sorting network on 9 wires."

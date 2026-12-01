@@ -34,6 +34,16 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.coil_4.Statement
   Bounds.coil_5.Statement
   Bounds.coil_6.Statement
+  Bounds.d9_batch_0.Statement
+  Bounds.d9_batch_1.Statement
+  Bounds.d9_batch_2.Statement
+  Bounds.d9_batch_3.Statement
+  Bounds.d9_batch_4.Statement
+  Bounds.d9_batch_5.Statement
+  Bounds.d9_batch_6.Statement
+  Bounds.d9_batch_7.Statement
+  Bounds.d9_filters.Statement
+  Bounds.d9_schedule.Statement
   Bounds.depth_10.Statement
   Bounds.depth_3.Statement
   Bounds.depth_4.Statement
