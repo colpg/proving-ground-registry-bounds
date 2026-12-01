@@ -234,6 +234,46 @@ abbrev Bounds.isosceles_1.Statement : Prop :=
 abbrev Bounds.isosceles_2.Statement : Prop :=
   LeapsInBounds.IsoscelesSet.UpperBound 2 6
 
+/-- A strip of 9 stamps can be folded in at most 4536 ways. -/
+abbrev Bounds.stamp_9.Statement : Prop :=
+  LeapsInBounds.Folding.StampUpperBound 9 4536
+
+/-- A strip of 10 stamps can be folded in at most 14060 ways. -/
+abbrev Bounds.stamp_10.Statement : Prop :=
+  LeapsInBounds.Folding.StampUpperBound 10 14060
+
+/-- A map of 2 by 4 cells can be folded in at most 320 ways. -/
+abbrev Bounds.map_2_4.Statement : Prop :=
+  LeapsInBounds.Folding.UpperBound 2 4 320
+
+/-- A map of 2 by 5 cells can be folded in at most 1980 ways. -/
+abbrev Bounds.map_2_5.Statement : Prop :=
+  LeapsInBounds.Folding.UpperBound 2 5 1980
+
+/-- A map of 3 by 4 cells can be folded in at most 15552 ways. -/
+abbrev Bounds.map_3_4.Statement : Prop :=
+  LeapsInBounds.Folding.UpperBound 3 4 15552
+
+/-- There are 3 equiangular lines in the plane. -/
+abbrev Bounds.equi_low_2.Statement : Prop :=
+  LeapsInBounds.EquiangularLines.LowerBound 2 3
+
+/-- There are 6 equiangular lines in space of dimension 3. -/
+abbrev Bounds.equi_low_3.Statement : Prop :=
+  LeapsInBounds.EquiangularLines.LowerBound 3 6
+
+/-- There are 6 equiangular lines in space of dimension 4. -/
+abbrev Bounds.equi_low_4.Statement : Prop :=
+  LeapsInBounds.EquiangularLines.LowerBound 4 6
+
+/-- Some colouring of 763 consecutive integers with 9 colours has no 3 equally spaced numbers of one colour. -/
+abbrev Bounds.vdw_low_9_3.Statement : Prop :=
+  LeapsInBounds.VanDerWaerden.LowerBound 9 3 764
+
+/-- Some string of at most 5905 symbols contains every permutation of 7 symbols. -/
+abbrev Bounds.superperm_up_7.Statement : Prop :=
+  LeapsInBounds.Superpermutation.UpperBound 7 5905
+
 /-- If every sorting network on n values has depth at least L, then so has every sorting network on n + 1 values. -/
 abbrev Bounds.depth_mono.Statement : Prop :=
   ∀ n L : Nat, LeapsInBounds.SortingNetwork.DepthLowerBound n L →

@@ -1,0 +1,14 @@
+id = "superperm_up_7"
+kind = "settle"
+theorem = "Bounds.superperm_up_7"
+statement = "Bounds.superperm_up_7.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A string is a list over Fin n. It contains a permutation p when `List.ofFn p` is a contiguous part of it. The registry lists this bound as known from the literature (its source key is `teodorescu-2026`, dated 2026-08-17). It certifies a bound of this kind by a witness file and has none for this value; on 2026-12-01 its best upper bound with a certificate was 5906. A witness: `UpperBound n m` says that some string of length at most m contains each permutation of n symbols as a contiguous part, 5,040 of them here. The string is in the literature, and the registry holds a certificate for 5906. The maintainer of this goal has not proved it. A refutation is an answer too: it would mean that the registry's formal statement and the literature differ, and it would be reported to the registry."
+
+[source]
+id = "Leaps in Bounds, minimal-superpermutation-7: upper bound 5905, from the literature. Statement file Superpermutation.lean at 61b591e"
+address = "https://leapsinbounds.org/constants/minimal-superpermutation-7/"
+in_words = "Some string of at most 5905 symbols contains every permutation of 7 symbols."

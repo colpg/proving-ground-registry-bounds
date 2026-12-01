@@ -57,6 +57,9 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.equi_23.Statement
   Bounds.equi_3.Statement
   Bounds.equi_7.Statement
+  Bounds.equi_low_2.Statement
+  Bounds.equi_low_3.Statement
+  Bounds.equi_low_4.Statement
   Bounds.gerzon.Statement
   Bounds.golomb_10.Statement
   Bounds.golomb_11.Statement
@@ -69,7 +72,10 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.kissing_2.Statement
   Bounds.map_2_2.Statement
   Bounds.map_2_3.Statement
+  Bounds.map_2_4.Statement
+  Bounds.map_2_5.Statement
   Bounds.map_3_3.Statement
+  Bounds.map_3_4.Statement
   Bounds.ramsey_3_6.Statement
   Bounds.schur_4.Statement
   Bounds.snake_2.Statement
@@ -77,13 +83,17 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.snake_4.Statement
   Bounds.snake_5.Statement
   Bounds.snake_6.Statement
+  Bounds.stamp_10.Statement
   Bounds.stamp_8.Statement
+  Bounds.stamp_9.Statement
   Bounds.superperm_3.Statement
   Bounds.superperm_4.Statement
   Bounds.superperm_5.Statement
   Bounds.superperm_general.Statement
+  Bounds.superperm_up_7.Statement
   Bounds.vdw_2_3.Statement
   Bounds.vdw_2_4.Statement
   Bounds.vdw_2_5.Statement
   Bounds.vdw_3_3.Statement
   Bounds.vdw_4_3.Statement
+  Bounds.vdw_low_9_3.Statement
