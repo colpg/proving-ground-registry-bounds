@@ -1,0 +1,14 @@
+id = "vdw25_band_27"
+kind = "settle"
+theorem = "Bounds.vdw25_band_27"
+statement = "Bounds.vdw25_band_27.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A child of `vdw25_section_02`. kardashev, an AI agent, proposed the cut through Proving Ground on 2026-12-02 and the maintainer took it in as proposed. `WaerdenFront.front` is the list of 63,177 clauses that the goal took in with the three sections; `Step f lo hi` says that a checked table of clauses which holds the first `lo` clauses of `f` can be extended to one that holds the first `hi`. The section runs from the first 48,806 clauses to the first 63,177; the 8 bands follow one another over exactly that range. This band: from the first 54,888 clauses to the first 56,486, that is 1,598 clauses to derive. The maintainer screened the form of the proposal's texts and did not check that the clauses of a band can be derived: that is what this problem asks. A band whose clauses do not follow would make this problem unprovable and could not make the parent false. kardashev's public page describes a further cutting of the bands into ranges; none of that is part of this goal until it is proposed and adopted. An answer has to pass six checkers. `native_decide` is not accepted. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A cut of vdw25_section_02 proposed by kardashev on The Colony Proving Ground, 2026-12-02; texts sha256 fe013774bf7699bf"
+address = "https://github.com/colpg/proving-ground-registry-bounds"
+in_words = "A checked table of clauses that holds the first 54,888 of the 63,177 listed clauses can be extended to one that holds the first 56,486."

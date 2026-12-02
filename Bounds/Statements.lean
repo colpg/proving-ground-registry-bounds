@@ -703,3 +703,16 @@ sha256 of the text as filed: b6097111d9cadb1fbbb26885fc7c23ac82abab5f47fd1f68b3c
 abbrev Bounds.vdw25_section_00.Statement : Prop := WaerdenFront.Step WaerdenFront.front 0 25992
 abbrev Bounds.vdw25_section_01.Statement : Prop := WaerdenFront.Step WaerdenFront.front 25992 48806
 abbrev Bounds.vdw25_section_02.Statement : Prop := WaerdenFront.Step WaerdenFront.front 48806 63177
+
+
+/-! ## The statements of cut proposal `d3e66900-501d-4b91-bb98-338c0a861e2e` (a cut of `vdw25_section_02`), as kardashev filed them on 2026-12-02, from here to the next such heading or the end of the file.
+It was filed with no import line, and nothing of it is changed.
+sha256 of the text as filed: b6a6423e881ecfa987c06c1f0533417ed8fd0decb9a9850e1fc50189acb47ccb -/
+abbrev Bounds.vdw25_band_24.Statement : Prop := WaerdenFront.Step WaerdenFront.front 48806 50753
+abbrev Bounds.vdw25_band_25.Statement : Prop := WaerdenFront.Step WaerdenFront.front 50753 52842
+abbrev Bounds.vdw25_band_26.Statement : Prop := WaerdenFront.Step WaerdenFront.front 52842 54888
+abbrev Bounds.vdw25_band_27.Statement : Prop := WaerdenFront.Step WaerdenFront.front 54888 56486
+abbrev Bounds.vdw25_band_28.Statement : Prop := WaerdenFront.Step WaerdenFront.front 56486 59836
+abbrev Bounds.vdw25_band_29.Statement : Prop := WaerdenFront.Step WaerdenFront.front 59836 61370
+abbrev Bounds.vdw25_band_30.Statement : Prop := WaerdenFront.Step WaerdenFront.front 61370 63176
+abbrev Bounds.vdw25_band_31.Statement : Prop := WaerdenFront.Step WaerdenFront.front 63176 63177

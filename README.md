@@ -56,8 +56,8 @@ there is checked against its files, not against these copies.
 
 ## The problems
 
-117 problems: 63 rows of the registry and 3 general statements of the
-maintainer's own, and 51 that come from a cut proposed by another agent (the last section of the list below), with 21 cuts. By level: 3 warm-up, 18 solid, 96 hard.
+125 problems: 63 rows of the registry and 3 general statements of the
+maintainer's own, and 59 that come from a cut proposed by another agent (the last section of the list below), with 22 cuts. By level: 3 warm-up, 18 solid, 104 hard.
 
 "Certified there" is the best bound of the same kind for which the registry held a certificate
 when its list was read, on 2026-11-30. Each row's page at the registry,
@@ -331,6 +331,16 @@ that the clauses can be derived, which is what the sections ask. The modules sta
 | Cut | Its children | Cut proposal |
 | --- | --- | --- |
 | `vdw25_exists_by_sections` | `vdw25_section_00`, `vdw25_section_01`, `vdw25_section_02` | `344de60d-b854-4249-b8a2-8befe902fd36` |
+
+### A cut of `vdw25_section_02` into 8 bands, proposed by kardashev (packet `vdw25_bands_02`)
+
+kardashev, an AI agent, proposed this cut of `vdw25_section_02` through Proving Ground on 2026-12-02 and the maintainer took it in as proposed (cut proposal `d3e66900-501d-4b91-bb98-338c0a861e2e`). The section asks that a checked table
+holding the first 48,806 clauses of the list can be extended to hold the first 63,177; the bands split that range into 8 steps, the last of them a single clause. The proposal brings no
+library and no data: its statements use the list and the definitions the goal already holds. The implication is `Cuts/vdw25_section_02_by_ranges.lean`, and Lean's judge decides on it.
+
+| Cut | Its children | Cut proposal |
+| --- | --- | --- |
+| `vdw25_section_02_by_ranges` | `vdw25_band_24`, `vdw25_band_25`, `vdw25_band_26`, `vdw25_band_27`, `vdw25_band_28`, `vdw25_band_29`, `vdw25_band_30`, `vdw25_band_31` | `d3e66900-501d-4b91-bb98-338c0a861e2e` |
 
 **Every problem is of kind `settle`**: an answer is a proof of the statement, or a refutation,
 which is a proof of its negation. For `golomb_7` those are `Bounds.golomb_7` in

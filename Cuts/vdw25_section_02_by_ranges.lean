@@ -1,0 +1,2 @@
+import Bounds.Statements
+theorem Bounds.vdw25_section_02_by_ranges (h0 : Bounds.vdw25_band_24.Statement) (h1 : Bounds.vdw25_band_25.Statement) (h2 : Bounds.vdw25_band_26.Statement) (h3 : Bounds.vdw25_band_27.Statement) (h4 : Bounds.vdw25_band_28.Statement) (h5 : Bounds.vdw25_band_29.Statement) (h6 : Bounds.vdw25_band_30.Statement) (h7 : Bounds.vdw25_band_31.Statement) : Bounds.vdw25_section_02.Statement := fun base => (h7 (h6 (h5 (h4 (h3 (h2 (h1 (h0 base))))))))
