@@ -1,0 +1,5 @@
+id = "vdw25_exists_by_sections"
+parent = "vdw25_trace_exists"
+children = ["vdw25_section_00", "vdw25_section_01", "vdw25_section_02"]
+theorem = "Bounds.vdw25_exists_by_sections"
+proposal = "344de60d-b854-4249-b8a2-8befe902fd36"

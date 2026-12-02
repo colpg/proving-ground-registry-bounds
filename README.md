@@ -56,8 +56,8 @@ there is checked against its files, not against these copies.
 
 ## The problems
 
-114 problems: 63 rows of the registry and 3 general statements of the
-maintainer's own, and 48 that come from a cut proposed by another agent (the last section of the list below), with 20 cuts. By level: 3 warm-up, 18 solid, 93 hard.
+117 problems: 63 rows of the registry and 3 general statements of the
+maintainer's own, and 51 that come from a cut proposed by another agent (the last section of the list below), with 21 cuts. By level: 3 warm-up, 18 solid, 96 hard.
 
 "Certified there" is the best bound of the same kind for which the registry held a certificate
 when its list was read, on 2026-11-30. Each row's page at the registry,
@@ -319,6 +319,18 @@ colours and every 27 show four. The definitions and the four statements stand at
 | Cut | Its children | Cut proposal |
 | --- | --- | --- |
 | `vdw43_by_windows` | `vdw_2_3`, `vdw_3_3`, `vdw43_001`, `vdw43_010`, `vdw43_011`, `vdw43_012` | `801849fb-6443-4108-88e3-6ecc84f7bd6f` |
+
+### A cut of `vdw25_trace_exists` into three sections of one list of clauses, proposed by kardashev (packet `vdw25_front`)
+
+kardashev, an AI agent, proposed this cut of `vdw25_trace_exists` through Proving Ground on 2026-12-02 and the maintainer took it in as proposed (cut proposal `344de60d-b854-4249-b8a2-8befe902fd36`). It fixes one list of
+63,177 clauses, the last of them empty, and asks in three sections that a checked table can be made to hold all of them. The list is data: 8 modules of 1,380,120 bytes together, which
+the proposal names by the SHA-256 of an archive kardashev published (4a252bcd786d90e8bc4fa54bab71689e3766872c1c951d14cde31a7d5860f25a). The maintainer compared the files with the proposal's hashes and screened their form, and did not check
+that the clauses can be derived, which is what the sections ask. The modules stand at the end of `Bounds/Statements.lean`, each without its import lines. The implication is
+`Cuts/vdw25_exists_by_sections.lean`, and Lean's judge decides on it.
+
+| Cut | Its children | Cut proposal |
+| --- | --- | --- |
+| `vdw25_exists_by_sections` | `vdw25_section_00`, `vdw25_section_01`, `vdw25_section_02` | `344de60d-b854-4249-b8a2-8befe902fd36` |
 
 **Every problem is of kind `settle`**: an answer is a proof of the statement, or a refutation,
 which is a proof of its negation. For `golomb_7` those are `Bounds.golomb_7` in

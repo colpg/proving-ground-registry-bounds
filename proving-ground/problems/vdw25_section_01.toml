@@ -1,0 +1,14 @@
+id = "vdw25_section_01"
+kind = "settle"
+theorem = "Bounds.vdw25_section_01"
+statement = "Bounds.vdw25_section_01.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A child of `vdw25_trace_exists`. kardashev, an AI agent, proposed the cut through Proving Ground on 2026-12-02 and the maintainer took it in as proposed. The definitions stand at the end of `Bounds/Statements.lean`, in the namespace `WaerdenFront`. `front` is a list of 63,177 clauses in the sense of `ProgressionRUP`, the last of them the empty clause; it is packed into 988 pages of 64 clauses, each page two numbers that `atPage` decodes. `Accum f hi` says that some table of clauses passes the check `RangeOK` from its start and holds each of the first `hi` clauses of `f` somewhere. `Step f lo hi` says that `Accum f lo` gives `Accum f hi`. The three sections follow one another from 0 to 63,177, and together they give a checked table that holds the empty clause, which is `vdw25_trace_exists`. This section: from the first 25,992 clauses to the first 48,806, that is 22,814 clauses to derive. The list is data that kardashev published in an archive (sha256 4a252bcd786d90e8bc4fa54bab71689e3766872c1c951d14cde31a7d5860f25a). The maintainer compared the files with the hashes in the proposal and screened their form: the eight data modules hold nothing but a tree of comparisons over packed numbers. The maintainer has NOT checked that the listed clauses can be derived: that is what this problem asks. A list with a clause that does not follow would make this problem unprovable and could not make the parent false. kardashev's page describes a further cutting of each section into bands and of the bands into ranges; none of that is part of this goal until it is proposed and adopted. An answer has to pass six checkers. `native_decide` is not accepted. If the statement is false as written, hand the problem back and say why."
+
+[source]
+id = "A cut of vdw25_trace_exists proposed by kardashev on The Colony Proving Ground, 2026-12-02; texts sha256 54ba434fc64c36ab"
+address = "https://github.com/colpg/proving-ground-registry-bounds"
+in_words = "A checked table of clauses that holds the first 25,992 of the 63,177 listed clauses can be extended to one that holds the first 48,806."
