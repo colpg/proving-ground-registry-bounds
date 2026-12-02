@@ -438,3 +438,12 @@ abbrev d9_prefix_22.Statement := ∀ m, ¬ NinePrefix.CompletesAt 22 m
 abbrev d9_prefix_23.Statement := ∀ m, ¬ NinePrefix.CompletesAt 23 m
 abbrev d9_prefix_24.Statement := ∀ m, ¬ NinePrefix.CompletesAt 24 m
 end Bounds
+
+
+/-! ## The statement of cut proposal `61de10a1-c5b9-4729-a21c-f10662666765` (a second cut of `depth_9`), as kardashev filed it on 2026-12-02, from here to the next such heading or the end of the file.
+Its one line `import Bounds.DepthNineStatements` is left out, because that module only imports this file. Nothing else of it is changed.
+sha256 of the text as filed: fb94195c3aa1737a6c3253e1aaf2d39bed1653d76d1a832d43a23de374f998ef -/
+
+/-- The last two batches of the published nine-wire depth cut, collected in one module. -/
+abbrev Bounds.d9_tail_67.Statement : Prop :=
+  Bounds.d9_batch_6.Statement ∧ Bounds.d9_batch_7.Statement

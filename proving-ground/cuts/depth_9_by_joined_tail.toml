@@ -1,0 +1,5 @@
+id = "depth_9_by_joined_tail"
+parent = "depth_9"
+children = ["d9_schedule", "d9_filters", "d9_batch_0", "d9_batch_1", "d9_batch_2", "d9_batch_3", "d9_batch_4", "d9_batch_5", "d9_tail_67"]
+theorem = "Bounds.depth_9_by_joined_tail"
+proposal = "61de10a1-c5b9-4729-a21c-f10662666765"
