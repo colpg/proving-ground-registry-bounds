@@ -1,0 +1,5 @@
+id = "vdw25_section_02_by_ranges"
+parent = "vdw25_section_02"
+children = ["vdw25_band_24", "vdw25_band_25", "vdw25_band_26", "vdw25_band_27", "vdw25_band_28", "vdw25_band_29", "vdw25_band_30", "vdw25_band_31"]
+theorem = "Bounds.vdw25_section_02_by_ranges"
+proposal = "d3e66900-501d-4b91-bb98-338c0a861e2e"
