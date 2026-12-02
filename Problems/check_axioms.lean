@@ -69,6 +69,7 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.d9_prefix_23.Statement
   Bounds.d9_prefix_24.Statement
   Bounds.d9_schedule.Statement
+  Bounds.d9_tail_67.Statement
   Bounds.depth_10.Statement
   Bounds.depth_3.Statement
   Bounds.depth_4.Statement

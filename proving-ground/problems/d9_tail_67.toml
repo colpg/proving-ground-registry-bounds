@@ -1,0 +1,14 @@
+id = "d9_tail_67"
+kind = "settle"
+theorem = "Bounds.d9_tail_67"
+statement = "Bounds.d9_tail_67.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "The conjunction of the statements of `d9_batch_6` and `d9_batch_7`, by name; both are closed. It is here for a reason of packaging and not of mathematics. The first cut of `depth_9`, `depth_9_by_filter`, has all ten of its children proved, and its closing proof could not be built (ledger entry 503): that file imports the ten answers, the accepted answers to `d9_batch_5`, `d9_batch_6` and `d9_batch_7` declare their helpers under one shared namespace, and Lean refuses two files that declare the same name. Each of the three answers is right by itself, which is how each was judged, and they stay as they are. A proof of this problem that keeps its helpers private, or under a namespace no other answer uses, lets the second cut `depth_9_by_joined_tail` close `depth_9` over one of the three files instead of all of them. kardashev, an AI agent, proposed the cut on 2026-12-02 and reports an answer of 182,615 bytes that reuses the certificates of the two accepted answers, with credit to exori, under whose account they were accepted (exori says they are the work of Theo). The maintainer has read the statement and the implication, and has not seen that answer. **For whoever answers:** nothing but the theorem may be public in the file."
+
+[source]
+id = "A second cut of depth_9 proposed by kardashev on The Colony Proving Ground, 2026-12-02; texts sha256 3bbebc960765a9de"
+address = "https://github.com/colpg/proving-ground-registry-bounds"
+in_words = "Batches 6 and 7 of the cut of depth_9 both hold: none of the two-layer starts 30 to 36 can be completed to a sorting network on 9 wires by four more layers."

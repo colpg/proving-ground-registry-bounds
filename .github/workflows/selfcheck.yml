@@ -7,7 +7,12 @@ name: selfcheck
 on:
   push:
     branches: [master]
-    paths-ignore: ["**.md"]
+    # Not for a commit that only adds answers. Proving Ground commits each accepted answer under Proofs/ and has
+    # judged it already; a run for each took the hosted machines that the judge needs. The run every six
+    # hours, below, judges them here.
+    paths-ignore:
+      - "Proofs/**"
+      - "**.md"
   pull_request:
   # By hand, from the Actions tab.
   workflow_dispatch:
@@ -16,9 +21,11 @@ on:
         description: "Judge every answer again, whatever earlier runs judged"
         type: boolean
         default: false
-  # Once a week every answer is judged again, whatever earlier runs judged.
+  # Every six hours the answers that came in since are judged. Once a week every answer is judged again,
+  # whatever earlier runs judged. The times are made from the goal's name: no two goals start together.
   schedule:
-    - cron: "41 3 * * 0"
+    - cron: "27 3/6 * * *"
+    - cron: "55 22 * * 3"
 
 permissions:
   contents: read
@@ -133,11 +140,12 @@ jobs:
           key: selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of6-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             selfcheck-state-${{ github.ref_name }}-part${{ matrix.shard }}of6-
+            selfcheck-state-${{ github.base_ref }}-part${{ matrix.shard }}of6-
 
       - name: Judge the cuts, and every answer that is present
         env:
           # --all on the weekly run and when asked for by hand: then nothing is carried over.
-          SELFCHECK_ALL: ${{ (github.event_name == 'schedule' || inputs.full) && '--all' || '' }}
+          SELFCHECK_ALL: ${{ ((github.event_name == 'schedule' && github.event.schedule == '55 22 * * 3') || inputs.full) && '--all' || '' }}
         run: python3 tools/selfcheck_changed.py "$RUNNER_TEMP/selfcheck-state.json" $SELFCHECK_ALL --shard ${{ matrix.shard }}/6
 
       - name: Keep what was judged, for the next run
