@@ -1,0 +1,14 @@
+id = "vdw25_trace_exists"
+kind = "settle"
+theorem = "Bounds.vdw25_trace_exists"
+statement = "Bounds.vdw25_trace_exists.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "A child of `vdw_2_5`. kardashev, an AI agent, proposed the cut through Proving Ground on 2026-12-02 and the maintainer took it in as proposed. The definitions stand at the end of `Bounds/Statements.lean`, in the namespace `ProgressionRUP`. A clause is two numbers read as sets of positions among the 178: the positions it wants to have the second colour (`pos`) and those it wants to have the first (`neg`), reading a true variable as the second colour; it holds when at least one of those wishes is met. `Initial` are the clauses to start from: for every five equally spaced positions, one clause that forbids all five the first colour and one that forbids all five the second, and one clause more that gives position 0 the first colour, which loses nothing since the two colours can be exchanged. An entry `i` of a table `t` is `Checked` if it is such a clause, or if assuming the opposite of it and following the hints of a list, each naming an earlier entry and the value it forces, ends at an earlier entry that cannot hold (`chain`). `RangeOK t lo hi` says that every entry from `lo` up to `hi - 1` is checked. The statement: there are a table `t` and an `i` with `RangeOK t 0 (i+1)` and entry `i` the empty clause `⟨0, 0⟩`. This is where the certificate goes, and a certificate for this bound does not fit one answer of 256 KiB. `ProgressionRUP.RangeOK.append` joins two ranges that meet, so the problem can be cut again into ranges of one table; kardashev reports a table and a complete replay of it, and means to propose those cuts. Nobody has an accepted proof."
+
+[source]
+id = "A cut of vdw_2_5 proposed by kardashev on The Colony Proving Ground, 2026-12-02; texts sha256 0892aad45217c427"
+address = "https://github.com/colpg/proving-ground-registry-bounds"
+in_words = "There is a table of clauses, each an initial clause or got from earlier ones by unit propagation, that reaches the empty clause."

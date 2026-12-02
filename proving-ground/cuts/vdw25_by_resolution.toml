@@ -1,0 +1,5 @@
+id = "vdw25_by_resolution"
+parent = "vdw_2_5"
+children = ["vdw25_trace_sound", "vdw25_trace_exists"]
+theorem = "Bounds.vdw25_by_resolution"
+proposal = "848f42ee-891a-4cb5-a19a-a2826124b346"

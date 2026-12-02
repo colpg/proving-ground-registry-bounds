@@ -1,0 +1,5 @@
+id = "vdw43_by_windows"
+parent = "vdw_4_3"
+children = ["vdw_2_3", "vdw_3_3", "vdw43_001", "vdw43_010", "vdw43_011", "vdw43_012"]
+theorem = "Bounds.vdw43_by_windows"
+proposal = "801849fb-6443-4108-88e3-6ecc84f7bd6f"

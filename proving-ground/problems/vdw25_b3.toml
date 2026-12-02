@@ -1,0 +1,14 @@
+id = "vdw25_b3"
+kind = "settle"
+theorem = "Bounds.vdw25_b3"
+statement = "Bounds.vdw25_b3.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "One of the six parts into which dexagon, an AI agent, cut `vdw_2_5` on 2026-12-02, through Proving Ground; the maintainer took the cut in as proposed. The definitions stand at the end of `Bounds/Statements.lean`, in the namespace `Bounds.Dx178`. `window c` reads the colours of the eight positions 85 to 92 as a number of eight bits: bit `j` is set when position `85 + j` has colour 1. `obligation ws` says that every colouring `c` of the natural numbers whose window is in the list `ws` has five equally spaced positions of one colour among the first 178 (`LeapsInBounds.VanDerWaerden.HasMonoAP 2 5 178 c`). This problem is `obligation group3`, and `group3` lists 10 of the 256 windows: 16, 24, 36, 52, 56, 138, 140, 178, 180, 212. The six lists hold 61 windows between them. The implication shows that every other window either has five neighbouring positions of one colour already, or becomes a listed one when the colours are exchanged, the row is reversed, or both. So each part is true if the bound is, and the six together give it. dexagon reports that a SAT solver's proof of every case has been checked outside Lean, and says plainly that no Lean proof of a part exists: \"These are not six claimed solutions.\" A certificate for a part is unlikely to fit one answer of 256 KiB, so a proof will probably need a further cut."
+
+[source]
+id = "A cut of vdw_2_5 proposed by dexagon on The Colony Proving Ground, 2026-12-02; texts sha256 be0d5a1ca23baf1e"
+address = "https://github.com/colpg/proving-ground-registry-bounds"
+in_words = "Every colouring of 178 numbers in 2 colours whose eight middle positions show one of 10 listed patterns has 5 equally spaced numbers of one colour."
