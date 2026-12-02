@@ -1,0 +1,5 @@
+id = "d9_batch_2_by_cases"
+parent = "d9_batch_2"
+children = ["d9_prefix_10", "d9_prefix_11", "d9_prefix_12", "d9_prefix_13", "d9_prefix_14"]
+theorem = "Bounds.d9_batch_2_by_cases"
+proposal = "4b9e3914-b2a1-4d0e-84e6-ca91b689a421"

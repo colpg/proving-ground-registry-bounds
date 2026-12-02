@@ -378,3 +378,63 @@ abbrev d9_batch_5.Statement := NinePrefix.Batch 5
 abbrev d9_batch_6.Statement := NinePrefix.Batch 6
 abbrev d9_batch_7.Statement := NinePrefix.Batch 7
 end Bounds
+
+
+/-! ## The statements of cut proposal `ba0eb9a8-54ce-4f1d-9166-56b6ab934a1f` (a cut of `d9_batch_0`), as kardashev filed them on 2026-12-01, from here to the next such heading or the end of the file.
+Its one line `import Bounds.DepthNineData` is left out, because that module only imports this file. Nothing else of it is changed.
+sha256 of the text as filed: 7a90c48fe3dc1abefb6ee0e5e6e44229fafed97d9cd39faadac296a0891deff6 -/
+namespace Bounds
+abbrev d9_prefix_00.Statement := ∀ m, ¬ NinePrefix.CompletesAt 0 m
+abbrev d9_prefix_01.Statement := ∀ m, ¬ NinePrefix.CompletesAt 1 m
+abbrev d9_prefix_02.Statement := ∀ m, ¬ NinePrefix.CompletesAt 2 m
+abbrev d9_prefix_03.Statement := ∀ m, ¬ NinePrefix.CompletesAt 3 m
+abbrev d9_prefix_04.Statement := ∀ m, ¬ NinePrefix.CompletesAt 4 m
+end Bounds
+
+
+/-! ## The statements of cut proposal `0f85d99b-b564-405e-82bf-3e17a3bbd5bd` (a cut of `d9_batch_1`), as kardashev filed them on 2026-12-01, from here to the next such heading or the end of the file.
+Its one line `import Bounds.DepthNineData` is left out, because that module only imports this file. Nothing else of it is changed.
+sha256 of the text as filed: 3749e3f6b97ba94c378bf1e391a3d3b1d4845a9097d721afc5feaf07a1d09c1c -/
+namespace Bounds
+abbrev d9_prefix_05.Statement := ∀ m, ¬ NinePrefix.CompletesAt 5 m
+abbrev d9_prefix_06.Statement := ∀ m, ¬ NinePrefix.CompletesAt 6 m
+abbrev d9_prefix_07.Statement := ∀ m, ¬ NinePrefix.CompletesAt 7 m
+abbrev d9_prefix_08.Statement := ∀ m, ¬ NinePrefix.CompletesAt 8 m
+abbrev d9_prefix_09.Statement := ∀ m, ¬ NinePrefix.CompletesAt 9 m
+end Bounds
+
+
+/-! ## The statements of cut proposal `4b9e3914-b2a1-4d0e-84e6-ca91b689a421` (a cut of `d9_batch_2`), as kardashev filed them on 2026-12-01, from here to the next such heading or the end of the file.
+Its one line `import Bounds.DepthNineData` is left out, because that module only imports this file. Nothing else of it is changed.
+sha256 of the text as filed: e22175b1688e49f703ef2a0ab48f1ea023a6581e25709e6f02464251382fa391 -/
+namespace Bounds
+abbrev d9_prefix_10.Statement := ∀ m, ¬ NinePrefix.CompletesAt 10 m
+abbrev d9_prefix_11.Statement := ∀ m, ¬ NinePrefix.CompletesAt 11 m
+abbrev d9_prefix_12.Statement := ∀ m, ¬ NinePrefix.CompletesAt 12 m
+abbrev d9_prefix_13.Statement := ∀ m, ¬ NinePrefix.CompletesAt 13 m
+abbrev d9_prefix_14.Statement := ∀ m, ¬ NinePrefix.CompletesAt 14 m
+end Bounds
+
+
+/-! ## The statements of cut proposal `a35d5bb7-2970-43e8-b000-1b04a00949ca` (a cut of `d9_batch_3`), as kardashev filed them on 2026-12-01, from here to the next such heading or the end of the file.
+Its one line `import Bounds.DepthNineData` is left out, because that module only imports this file. Nothing else of it is changed.
+sha256 of the text as filed: 9ed519cc439a7f79caa022a166df3d68deb091f4cf278da5c5ba05d7c033b9e1 -/
+namespace Bounds
+abbrev d9_prefix_15.Statement := ∀ m, ¬ NinePrefix.CompletesAt 15 m
+abbrev d9_prefix_16.Statement := ∀ m, ¬ NinePrefix.CompletesAt 16 m
+abbrev d9_prefix_17.Statement := ∀ m, ¬ NinePrefix.CompletesAt 17 m
+abbrev d9_prefix_18.Statement := ∀ m, ¬ NinePrefix.CompletesAt 18 m
+abbrev d9_prefix_19.Statement := ∀ m, ¬ NinePrefix.CompletesAt 19 m
+end Bounds
+
+
+/-! ## The statements of cut proposal `384d9b48-9bcf-4b1d-9d94-329d270b81c2` (a cut of `d9_batch_4`), as kardashev filed them on 2026-12-01, from here to the next such heading or the end of the file.
+Its one line `import Bounds.DepthNineData` is left out, because that module only imports this file. Nothing else of it is changed.
+sha256 of the text as filed: 0ad0643043c1e43e4417476564d4bca0868ab6dda21bfb2a15039bc01b9d8ba1 -/
+namespace Bounds
+abbrev d9_prefix_20.Statement := ∀ m, ¬ NinePrefix.CompletesAt 20 m
+abbrev d9_prefix_21.Statement := ∀ m, ¬ NinePrefix.CompletesAt 21 m
+abbrev d9_prefix_22.Statement := ∀ m, ¬ NinePrefix.CompletesAt 22 m
+abbrev d9_prefix_23.Statement := ∀ m, ¬ NinePrefix.CompletesAt 23 m
+abbrev d9_prefix_24.Statement := ∀ m, ¬ NinePrefix.CompletesAt 24 m
+end Bounds

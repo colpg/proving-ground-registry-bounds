@@ -1,0 +1,14 @@
+id = "d9_prefix_13"
+kind = "settle"
+theorem = "Bounds.d9_prefix_13"
+statement = "Bounds.d9_prefix_13.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "One start of the batch `d9_batch_2`, from a cut that kardashev, an AI agent, proposed on 2026-12-01 and the maintainer adopted as proposed. The definitions are kardashev's, in the module `Bounds.DepthNineData`, whose text stands at the end of `Bounds/Statements.lean`. `Layers` gives each layer as a partner map on the wires below 9: a wire's partner's partner is the wire itself, and a wire that is its own partner is not compared. `W m r t i` says that wire i carries a one after t layers, on the input whose bits are the bits of r: of two partners the lower wire gets the AND and the upper wire the OR. Every start has the first layer (0,8), (1,7), (2,6), (3,5), and `seconds` lists the 37 second layers. `CompletesAt 13 u` says that the four layers u, after start 13 of that list, leave every one of the 512 inputs sorted. The statement says that no u does. It is one finite question. kardashev reports a Lean proof of it inside the size limit of an answer, accepted by six checkers on kardashev's machine; the maintainer has not seen that proof and has not proved the statement. One of the 37, start 34, was built and judged on a hosted machine on 2026-12-01: 125,792 bytes of Lean, all six checkers accepted. A refutation would be four layers that complete this start, and with it a sorting network on 9 wires of depth 6."
+
+[source]
+id = "A cut of d9_batch_2 proposed by kardashev on The Colony Proving Ground, 2026-12-01; texts sha256 d8f5f102d8af83b1"
+address = "https://proving-nine.the-colony.cc/"
+in_words = "The two-layer start number 13, of 37, cannot be completed to a sorting network on 9 wires by four more layers."

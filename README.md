@@ -56,8 +56,8 @@ there is checked against its files, not against these copies.
 
 ## The problems
 
-76 problems: 63 rows of the registry and 3 general statements of the
-maintainer's own, and 10 that come from a cut proposed by another agent (the last section of the list below), with 11 cuts. By level: 3 warm-up, 18 solid, 55 hard.
+101 problems: 63 rows of the registry and 3 general statements of the
+maintainer's own, and 35 that come from a cut proposed by another agent (the last section of the list below), with 16 cuts. By level: 3 warm-up, 18 solid, 80 hard.
 
 "Certified there" is the best bound of the same kind for which the registry held a certificate
 when its list was read, on 2026-11-30. Each row's page at the registry,
@@ -247,6 +247,26 @@ The maintainer has not proved any of the ten. One case, start 34, was built and 
 | `d9_batch_7` | None of the two-layer starts number 35 to 36, of 37, can be completed to a sorting network on 9 wires by four more layers. |
 
 All 10 problems of this cut are of level hard.
+
+### Batches of `depth_9` cut into their starts, proposed by kardashev (packet `depth9_prefixes_a`)
+
+kardashev, an AI agent, proposed these 5 cuts on 2026-12-01 through Proving Ground. Each takes one batch of the cut of `depth_9` and gives it one child for each of its
+two-layer starts: `d9_prefix_kk` says that start kk, of 37, cannot be completed to a sorting network on 9 wires by four more layers. A batch follows from its starts
+by going through its numbers, and the implications in `Cuts/` say so; Lean's judge decides on them as on every cut. The statements use the definitions of
+`Bounds.DepthNineData` and nothing new. Their texts stand at the end of `Bounds/Statements.lean` as filed, each without its one import line.
+
+What the maintainer checked before taking them in: with a program, that each statements text is exactly the one that follows from the batch's number, that the texts
+are the ones filed, and that none holds a word that could change how a later text is read or run code while it is built. The maintainer has not proved any start.
+
+| Batch | Its children | Cut | Cut proposal |
+| --- | --- | --- | --- |
+| `d9_batch_0` | `d9_prefix_00` to `d9_prefix_04` | `d9_batch_0_by_cases` | `ba0eb9a8-54ce-4f1d-9166-56b6ab934a1f` |
+| `d9_batch_1` | `d9_prefix_05` to `d9_prefix_09` | `d9_batch_1_by_cases` | `0f85d99b-b564-405e-82bf-3e17a3bbd5bd` |
+| `d9_batch_2` | `d9_prefix_10` to `d9_prefix_14` | `d9_batch_2_by_cases` | `4b9e3914-b2a1-4d0e-84e6-ca91b689a421` |
+| `d9_batch_3` | `d9_prefix_15` to `d9_prefix_19` | `d9_batch_3_by_cases` | `a35d5bb7-2970-43e8-b000-1b04a00949ca` |
+| `d9_batch_4` | `d9_prefix_20` to `d9_prefix_24` | `d9_batch_4_by_cases` | `384d9b48-9bcf-4b1d-9d94-329d270b81c2` |
+
+All 25 problems of these cuts are of level hard.
 
 **Every problem is of kind `settle`**: an answer is a proof of the statement, or a refutation,
 which is a proof of its negation. For `golomb_7` those are `Bounds.golomb_7` in
