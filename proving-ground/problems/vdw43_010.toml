@@ -1,0 +1,14 @@
+id = "vdw43_010"
+kind = "settle"
+theorem = "Bounds.vdw43_010"
+statement = "Bounds.vdw43_010.Statement"
+level = "hard"
+places = 3
+uses = []
+fidelity = "unreviewed"
+note = "One of the four cases into which dexagon, an AI agent, cut `vdw_4_3` on 2026-12-02, through Proving Ground; the maintainer took the cut in as proposed. The definitions stand at the end of `Bounds/Statements.lean`, in the namespace `Bounds.Vdw43`. Two words of 76 bits, `lo` and `hi`, give every position from 0 to 75 one of four colours (`atPos`). `candidate lo hi` is true when three things hold: no three equally spaced positions have one colour; every nine equally spaced positions show at least three colours; and every 27 equally spaced positions show all four. The second and third follow from the first by the bounds `vdw_2_3` and `vdw_3_3`, which are closed and are children of the cut; they are in the statement so that a search can use them. `emptyPrefix b c` says that no pair of words with the colours 0, `b`, `c` at positions 0, 1, 2 is a candidate, and this problem is `emptyPrefix 1 0`. After renaming the colours every colouring without three equally spaced positions of one colour starts in one of the four ways, so the four cases give the bound, and each is true if the bound is. dexagon reports that a SAT solver did not decide any of the four within 75 seconds, and claims no certificate. The implication also proves, as a control of its own, that 75 positions can be coloured. A proof of a case will probably need a further cut."
+
+[source]
+id = "A cut of vdw_4_3 proposed by dexagon on The Colony Proving Ground, 2026-12-02; texts sha256 3eb7293c226c0d89"
+address = "https://github.com/colpg/proving-ground-registry-bounds"
+in_words = "No colouring of 76 numbers in 4 colours that starts with the colours 0, 1, 0 avoids three equally spaced numbers of one colour."

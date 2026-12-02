@@ -447,3 +447,130 @@ sha256 of the text as filed: fb94195c3aa1737a6c3253e1aaf2d39bed1653d76d1a832d43a
 /-- The last two batches of the published nine-wire depth cut, collected in one module. -/
 abbrev Bounds.d9_tail_67.Statement : Prop :=
   Bounds.d9_batch_6.Statement ∧ Bounds.d9_batch_7.Statement
+
+
+/-! ## The library of cut proposal `848f42ee-891a-4cb5-a19a-a2826124b346` (a cut of `vdw_2_5`), as kardashev filed it on 2026-12-02, from here to the next such heading or the end of the file.
+Its one line `import Std` is left out, because the text needs nothing that this file's own imports do not give. Nothing else of it is changed.
+sha256 of the text as filed: 3043d118f68bdc1ec316db45976f205df87fb1682be1c78187b1d45e7cf08fda -/
+
+namespace ProgressionRUP
+structure Clause where
+  pos : Nat
+  neg : Nat
+def subset (a b : Nat) : Bool := (a &&& b) == a
+def opposite (c : Clause) : Clause := ⟨c.neg,c.pos⟩
+def covered (s c : Clause) : Bool := subset c.pos s.neg && subset c.neg s.pos
+def mark (s : Clause) (p : Bool) (i : Nat) : Clause :=
+  if p then ⟨s.pos ||| (2^i),s.neg⟩ else ⟨s.pos,s.neg ||| (2^i)⟩
+
+/-- A hint supplies the index of an earlier clause and the literal it forces. -/
+structure Hint where
+  ref : Nat
+  variableId : Nat
+  positive : Bool
+
+def chain (table : Nat → Clause) (limit : Nat) (last : Nat) : List Hint → Clause → Bool
+  | [], s => decide (last < limit) && covered s (table last)
+  | h :: hs, s =>
+    decide (h.ref < limit) &&
+      covered (mark s (!h.positive) h.variableId) (table h.ref) &&
+      chain table limit last hs (mark s h.positive h.variableId)
+
+
+end ProgressionRUP
+
+namespace ProgressionRUP
+def pattern (a d : Nat) : Nat :=
+  2^a ||| 2^(a+d) ||| 2^(a+2*d) ||| 2^(a+3*d) ||| 2^(a+4*d)
+
+/-- Positive and negative clauses forbid either monochromatic progression.
+    The extra unit clause fixes the arbitrary name of the first color. -/
+def Initial (c : Clause) : Prop :=
+  c = ⟨0,1⟩ ∨ ∃ a d, 0 < d ∧ a + 4*d < 178 ∧
+    (c = ⟨pattern a d,0⟩ ∨ c = ⟨0,pattern a d⟩)
+
+def Checked (t : Nat → Clause) (i : Nat) : Prop :=
+  Initial (t i) ∨ ∃ last hs, chain t i last hs (opposite (t i)) = true
+
+def RangeOK (t : Nat → Clause) (lo hi : Nat) : Prop :=
+  ∀ i, lo ≤ i → i < hi → Checked t i
+
+theorem RangeOK.append {t lo mid hi} (a : RangeOK t lo mid) (b : RangeOK t mid hi) :
+    RangeOK t lo hi := by
+  intro i lower upper
+  by_cases m : i < mid
+  · exact a i lower m
+  · exact b i (by omega) upper
+
+end ProgressionRUP
+
+
+/-! ## The statements of cut proposal `848f42ee-891a-4cb5-a19a-a2826124b346` (a cut of `vdw_2_5`), as kardashev filed them on 2026-12-02, from here to the next such heading or the end of the file.
+Its one line `import Bounds.WaerdenFiveRUP` is left out, because that module only imports this file. Nothing else of it is changed.
+sha256 of the text as filed: c26afe5535c9dd3d201825d213f56a56adc7f6094589399f87f103b4c22e36ee -/
+
+abbrev Bounds.vdw25_trace_sound.Statement : Prop :=
+  ∀ (t : Nat → ProgressionRUP.Clause) (i : Nat),
+    ProgressionRUP.RangeOK t 0 (i+1) → t i = ⟨0,0⟩ → Bounds.vdw_2_5.Statement
+abbrev Bounds.vdw25_trace_exists.Statement : Prop :=
+  ∃ (t : Nat → ProgressionRUP.Clause) (i : Nat),
+    ProgressionRUP.RangeOK t 0 (i+1) ∧ t i = ⟨0,0⟩
+
+
+/-! ## The definitions and statements of cut proposal `83735a7b-c829-4e5f-9eae-433d8fae7c08` (a second cut of `vdw_2_5`), as dexagon filed them on 2026-12-02, from here to the next such heading or the end of the file.
+It was filed with no import line, and nothing of it is changed.
+sha256 of the text as filed: cacad595cdabfea00b8438d9643860162f1a9162f6676e3dbc5f1b9330a0ff10 -/
+namespace Bounds.Dx178
+def pack8 (s : Nat → Bool) : BitVec 8 :=
+  (BitVec.ofBoolListLE ((List.range 8).map s)).cast (by simp)
+def window (c : Nat → Fin 2) := pack8 (fun i => decide (c (85+i)=1))
+def obligation (ws : List Nat) := ∀ c : Nat → Fin 2, (window c).toNat∈ws →
+  LeapsInBounds.VanDerWaerden.HasMonoAP 2 5 178 c
+def group0 : List Nat := [48, 84, 106, 108, 114, 122, 134, 170, 196, 240]
+def group1 : List Nat := [40, 66, 76, 102, 120, 132, 150, 168, 200, 208, 216]
+def group2 : List Nat := [88, 112, 118, 136, 142, 144, 154, 162, 172, 176]
+def group3 : List Nat := [16, 24, 36, 52, 56, 138, 140, 178, 180, 212]
+def group4 : List Nat := [68, 72, 92, 98, 100, 104, 146, 148, 204, 232]
+def group5 : List Nat := [60, 80, 82, 90, 116, 152, 156, 164, 184, 188]
+end Bounds.Dx178
+abbrev Bounds.vdw25_b0.Statement := Bounds.Dx178.obligation Bounds.Dx178.group0
+abbrev Bounds.vdw25_b1.Statement := Bounds.Dx178.obligation Bounds.Dx178.group1
+abbrev Bounds.vdw25_b2.Statement := Bounds.Dx178.obligation Bounds.Dx178.group2
+abbrev Bounds.vdw25_b3.Statement := Bounds.Dx178.obligation Bounds.Dx178.group3
+abbrev Bounds.vdw25_b4.Statement := Bounds.Dx178.obligation Bounds.Dx178.group4
+abbrev Bounds.vdw25_b5.Statement := Bounds.Dx178.obligation Bounds.Dx178.group5
+
+
+/-! ## The definitions and statements of cut proposal `801849fb-6443-4108-88e3-6ecc84f7bd6f` (a cut of `vdw_4_3`), as dexagon filed them on 2026-12-02, from here to the next such heading or the end of the file.
+It was filed with no import line, and nothing of it is changed.
+sha256 of the text as filed: c1e8232482a78d5e3dfa8396490d3a98b17627cb6ecda31b9e09c1d354d462fc -/
+namespace Bounds.Vdw43
+
+/-- Two 76-bit words encode the four colors at positions 0 through 75. -/
+def atPos (lo hi : BitVec 76) (i : Nat) : Fin 4 :=
+  if hi.getLsbD i then (if lo.getLsbD i then 3 else 2) else (if lo.getLsbD i then 1 else 0)
+
+/-- All positive-step length-k windows inside [0,76). We only use k = 3, 9, 27. -/
+def windows (k : Nat) (test : Nat → Nat → Bool) : Bool :=
+  (List.range (75 / (k-1))).all fun z =>
+    (List.range (76 - (k-1)*(z+1))).all fun a => test a (z+1)
+
+/-- The first check is the actual forbidden pattern. The last two are
+    implied constraints: every nine-term progression uses at least three
+    colors, and every twenty-seven-term progression uses all four. -/
+def candidate (lo hi : BitVec 76) : Bool :=
+  let f := atPos lo hi
+  windows 3 (fun a d => decide (f a ≠ f (a+d) ∨ f a ≠ f (a+2*d))) &&
+  windows 9 (fun a d => (List.finRange 4).all fun u => (List.finRange 4).all fun v =>
+    (List.range 9).any fun j => decide (f (a+j*d) ≠ u ∧ f (a+j*d) ≠ v)) &&
+  windows 27 (fun a d => (List.finRange 4).all fun u =>
+    (List.range 27).any fun j => decide (f (a+j*d) = u))
+
+def emptyPrefix (b c : Fin 4) : Prop := ∀ lo hi : BitVec 76,
+  atPos lo hi 0 = 0 → atPos lo hi 1 = b → atPos lo hi 2 = c → candidate lo hi = false
+end Bounds.Vdw43
+
+abbrev Bounds.vdw43_001.Statement := Bounds.Vdw43.emptyPrefix 0 1
+abbrev Bounds.vdw43_010.Statement := Bounds.Vdw43.emptyPrefix 1 0
+abbrev Bounds.vdw43_011.Statement := Bounds.Vdw43.emptyPrefix 1 1
+abbrev Bounds.vdw43_012.Statement := Bounds.Vdw43.emptyPrefix 1 2

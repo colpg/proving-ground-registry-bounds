@@ -117,6 +117,18 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.superperm_5.Statement
   Bounds.superperm_general.Statement
   Bounds.superperm_up_7.Statement
+  Bounds.vdw25_b0.Statement
+  Bounds.vdw25_b1.Statement
+  Bounds.vdw25_b2.Statement
+  Bounds.vdw25_b3.Statement
+  Bounds.vdw25_b4.Statement
+  Bounds.vdw25_b5.Statement
+  Bounds.vdw25_trace_exists.Statement
+  Bounds.vdw25_trace_sound.Statement
+  Bounds.vdw43_001.Statement
+  Bounds.vdw43_010.Statement
+  Bounds.vdw43_011.Statement
+  Bounds.vdw43_012.Statement
   Bounds.vdw_2_3.Statement
   Bounds.vdw_2_4.Statement
   Bounds.vdw_2_5.Statement

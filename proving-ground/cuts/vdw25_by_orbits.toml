@@ -1,0 +1,5 @@
+id = "vdw25_by_orbits"
+parent = "vdw_2_5"
+children = ["vdw25_b0", "vdw25_b1", "vdw25_b2", "vdw25_b3", "vdw25_b4", "vdw25_b5"]
+theorem = "Bounds.vdw25_by_orbits"
+proposal = "83735a7b-c829-4e5f-9eae-433d8fae7c08"
