@@ -43,6 +43,31 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.d9_batch_6.Statement
   Bounds.d9_batch_7.Statement
   Bounds.d9_filters.Statement
+  Bounds.d9_prefix_00.Statement
+  Bounds.d9_prefix_01.Statement
+  Bounds.d9_prefix_02.Statement
+  Bounds.d9_prefix_03.Statement
+  Bounds.d9_prefix_04.Statement
+  Bounds.d9_prefix_05.Statement
+  Bounds.d9_prefix_06.Statement
+  Bounds.d9_prefix_07.Statement
+  Bounds.d9_prefix_08.Statement
+  Bounds.d9_prefix_09.Statement
+  Bounds.d9_prefix_10.Statement
+  Bounds.d9_prefix_11.Statement
+  Bounds.d9_prefix_12.Statement
+  Bounds.d9_prefix_13.Statement
+  Bounds.d9_prefix_14.Statement
+  Bounds.d9_prefix_15.Statement
+  Bounds.d9_prefix_16.Statement
+  Bounds.d9_prefix_17.Statement
+  Bounds.d9_prefix_18.Statement
+  Bounds.d9_prefix_19.Statement
+  Bounds.d9_prefix_20.Statement
+  Bounds.d9_prefix_21.Statement
+  Bounds.d9_prefix_22.Statement
+  Bounds.d9_prefix_23.Statement
+  Bounds.d9_prefix_24.Statement
   Bounds.d9_schedule.Statement
   Bounds.depth_10.Statement
   Bounds.depth_3.Statement
