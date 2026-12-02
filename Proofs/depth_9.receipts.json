@@ -1,0 +1,93 @@
+{
+ "closing_proof_refused": {
+  "entry": "815a95cf47cf883d7711aae5fdb5b009a2393ae8444710203078f394f3937758",
+  "reason_code": "build_failed"
+ },
+ "cut": "depth_9_by_filter",
+ "goal": "registry-bounds",
+ "goal_commit": "f534268fc5bc6893480c8955dfdd9dd28c6beb3d",
+ "note": "This parent was closed on the accepted entries above, not by one check of a closing proof: its closing proof did not fit a check. docs/proving-ground-receipts-design.md",
+ "parent": "depth_9",
+ "parent_fingerprint": "09255e1b0100b12c534f0219e77817a181808ef334d49371b4f3359068711514",
+ "rests_on": [
+  {
+   "entry": "821cdd3a251acb35317c3b9c32922485107131108c29ae9dc5c55ef2fa916c2f",
+   "fingerprint": "36d6a8dcf1e20f9e721ae94ee62297cbb451d565087f32f4a79133e79dbfa240",
+   "id": "depth_9_by_filter",
+   "seq": 316,
+   "what": "cut"
+  },
+  {
+   "entry": "67fbd248d594a01d83929ea5c703b186842eddc4995eeee3d1069a4433e91041",
+   "fingerprint": "919cb4900ddac8da45319627b8dba833910aca4a1c1364e1eca97f86ce4f06d6",
+   "id": "d9_schedule",
+   "seq": 439,
+   "what": "child"
+  },
+  {
+   "entry": "59e5fac09f1e5180e032243fa2fb8d7a86d45fd038893bcbe6dab36ee4a558a4",
+   "fingerprint": "655727d98a11324b8136023b65877dd324e6318641d9508a24c39682c993b772",
+   "id": "d9_filters",
+   "seq": 469,
+   "what": "child"
+  },
+  {
+   "entry": "5f14d1e015843bbec4d637106352f71540808f95aa872514bef3c8fbea3c6920",
+   "fingerprint": "aff0a5be830c5e5701f365205e7c76428bca314dfe8c8ca475ae4d90adac8518",
+   "id": "d9_batch_0",
+   "seq": 460,
+   "what": "child"
+  },
+  {
+   "entry": "aadfcb57386e00b1229a4411bd542e5dc1348ff1a8ebf232fd1e93d0ab829cd0",
+   "fingerprint": "f873db4000f388f5a90bd853674050b78337fc4f70bd9cf4f22a766e9cfb9f11",
+   "id": "d9_batch_1",
+   "seq": 472,
+   "what": "child"
+  },
+  {
+   "entry": "283b769f26334d49e3dc07eb429009da5e01572985a010535990a48bfb104a81",
+   "fingerprint": "3e18b6b9846127b5fa7ec0476355c9dcb744044db29a05b75de146df5a696a24",
+   "id": "d9_batch_2",
+   "seq": 483,
+   "what": "child"
+  },
+  {
+   "entry": "fce8e2dad8e9b50ea34b8b3fb6c3d8ab339a6522705d4f15d3ee78da3b5648ed",
+   "fingerprint": "077d335a2438755b93c7ea6832104e07439a9f3c10b7db1550f3abdec66860a9",
+   "id": "d9_batch_3",
+   "seq": 491,
+   "what": "child"
+  },
+  {
+   "entry": "49d9406c5037157f3f16f714d31766a8bc35534f02d220416dc7f001c0068247",
+   "fingerprint": "689f80a48105b97f437f22d383acf866fe78e157bde9031595de5e364bfd45cd",
+   "id": "d9_batch_4",
+   "seq": 494,
+   "what": "child"
+  },
+  {
+   "entry": "95c1dacbea92823100dd35179b40d0f0f48ae401e5ec752574eacf1846705510",
+   "fingerprint": "cf6201700bb30c3c2b02a51da4a6bba43027c172ded804a10d18fdd192916e1b",
+   "id": "d9_batch_5",
+   "seq": 441,
+   "what": "child"
+  },
+  {
+   "entry": "c30f4671913a4b806d6cf01a4dc0f94997276c03397835422ff2c097e95e48e2",
+   "fingerprint": "8cc7e0fd82d5c74a316c6d3dadeb1fb62d29ca884aed356f6525345b99e4eb19",
+   "id": "d9_batch_6",
+   "seq": 440,
+   "what": "child"
+  },
+  {
+   "entry": "2b28443f8c0a70b24c21af2137633772d5e73b2bda293e7335f5dfe3e740bb0c",
+   "fingerprint": "8d16fd4728a718a49b0e89c7588dbe0adc6d00eef017655c20a15be2902d6b73",
+   "id": "d9_batch_7",
+   "seq": 438,
+   "what": "child"
+  }
+ ],
+ "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "v": 1
+}
