@@ -140,6 +140,8 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.vdw43_010.Statement
   Bounds.vdw43_011.Statement
   Bounds.vdw43_012.Statement
+  Bounds.vdw43_center_cases.Statement
+  Bounds.vdw43_center_sound.Statement
   Bounds.vdw_2_3.Statement
   Bounds.vdw_2_4.Statement
   Bounds.vdw_2_5.Statement

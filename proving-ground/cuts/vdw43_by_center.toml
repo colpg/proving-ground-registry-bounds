@@ -1,0 +1,5 @@
+id = "vdw43_by_center"
+parent = "vdw_4_3"
+children = ["vdw_2_3", "vdw_3_3", "vdw43_center_sound", "vdw43_center_cases"]
+theorem = "Bounds.vdw43_by_center"
+proposal = "0b8762a7-2aa4-47c5-97b8-6e1e5cae606c"

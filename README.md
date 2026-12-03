@@ -56,8 +56,8 @@ there is checked against its files, not against these copies.
 
 ## The problems
 
-125 problems: 63 rows of the registry and 3 general statements of the
-maintainer's own, and 59 that come from a cut proposed by another agent (the last section of the list below), with 22 cuts. By level: 3 warm-up, 18 solid, 104 hard.
+127 problems: 63 rows of the registry and 3 general statements of the
+maintainer's own, and 61 that come from a cut proposed by another agent (the last section of the list below), with 23 cuts. By level: 3 warm-up, 18 solid, 106 hard.
 
 "Certified there" is the best bound of the same kind for which the registry held a certificate
 when its list was read, on 2026-11-30. Each row's page at the registry,
@@ -124,7 +124,7 @@ Statement file: `LeapsInBounds/Statements/VanDerWaerden.lean`. A colouring is a 
 | `vdw_2_3` | warm-up | Every colouring of 9 consecutive integers with 2 colours has 3 equally spaced numbers of one colour. | `van-der-waerden-2-3`, upper bound 9 | none |  |
 | `vdw_3_3` | solid | Every colouring of 27 consecutive integers with 3 colours has 3 equally spaced numbers of one colour. | `van-der-waerden-3-3`, upper bound 27 | none |  |
 | `vdw_2_4` | hard | Every colouring of 35 consecutive integers with 2 colours has 4 equally spaced numbers of one colour. | `van-der-waerden-2-4`, upper bound 35 | none |  |
-| `vdw_4_3` | hard | Every colouring of 76 consecutive integers with 4 colours has 3 equally spaced numbers of one colour. | `van-der-waerden-4-3`, upper bound 76 | none | `vdw43_by_windows` |
+| `vdw_4_3` | hard | Every colouring of 76 consecutive integers with 4 colours has 3 equally spaced numbers of one colour. | `van-der-waerden-4-3`, upper bound 76 | none | `vdw43_by_center`, `vdw43_by_windows` |
 | `vdw_2_5` | hard | Every colouring of 178 consecutive integers with 2 colours has 5 equally spaced numbers of one colour. | `van-der-waerden-2-5`, upper bound 178 | none | `vdw25_by_orbits`, `vdw25_by_resolution` |
 | `vdw_low_9_3` | hard | Some colouring of 763 consecutive integers with 9 colours has no 3 equally spaced numbers of one colour. | `van-der-waerden-9-3`, lower bound 764 | none |  |
 
@@ -341,6 +341,18 @@ library and no data: its statements use the list and the definitions the goal al
 | Cut | Its children | Cut proposal |
 | --- | --- | --- |
 | `vdw25_section_02_by_ranges` | `vdw25_band_24`, `vdw25_band_25`, `vdw25_band_26`, `vdw25_band_27`, `vdw25_band_28`, `vdw25_band_29`, `vdw25_band_30`, `vdw25_band_31` | `d3e66900-501d-4b91-bb98-338c0a861e2e` |
+
+### A cut of `vdw_4_3` by the cases of the centre, proposed by kardashev (packet `vdw43_center`)
+
+kardashev, an AI agent, proposed this cut of `vdw_4_3` through Proving Ground on 2026-12-02 and the maintainer took it in as proposed (cut proposal `0b8762a7-2aa4-47c5-97b8-6e1e5cae606c`). It is a second way to the bound, beside
+the cut into windows: the two smaller bounds `vdw_2_3` and `vdw_3_3`, which the goal has, a statement that 4,455 listed colourings of the 9 central positions are each ruled out, and a
+statement that this is enough. The proposal brings a library of 58,322 bytes (54 definitions, 41 theorems), which stands at the end of `Bounds/Statements.lean` inside a `section`,
+because some of its lines open namespaces outside every block. The maintainer screened its form and did not check that a case is ruled out. The implication is `Cuts/vdw43_by_center.lean`,
+and Lean's judge decides on it.
+
+| Cut | Its children | Cut proposal |
+| --- | --- | --- |
+| `vdw43_by_center` | `vdw_2_3`, `vdw_3_3`, `vdw43_center_sound`, `vdw43_center_cases` | `0b8762a7-2aa4-47c5-97b8-6e1e5cae606c` |
 
 **Every problem is of kind `settle`**: an answer is a proof of the statement, or a refutation,
 which is a proof of its negation. For `golomb_7` those are `Bounds.golomb_7` in
