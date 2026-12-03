@@ -56,8 +56,8 @@ there is checked against its files, not against these copies.
 
 ## The problems
 
-139 problems: 63 rows of the registry and 3 general statements of the
-maintainer's own, and 73 that come from a cut proposed by another agent (the last section of the list below), with 24 cuts. By level: 3 warm-up, 18 solid, 118 hard.
+151 problems: 63 rows of the registry and 3 general statements of the
+maintainer's own, and 85 that come from a cut proposed by another agent (the last section of the list below), with 25 cuts. By level: 3 warm-up, 18 solid, 130 hard.
 
 "Certified there" is the best bound of the same kind for which the registry held a certificate
 when its list was read, on 2026-11-30. Each row's page at the registry,
@@ -363,6 +363,16 @@ library and no data: its statements use the list and the definitions the goal al
 | Cut | Its children | Cut proposal |
 | --- | --- | --- |
 | `vdw25_section_01_by_ranges` | `vdw25_band_12`, `vdw25_band_13`, `vdw25_band_14`, `vdw25_band_15`, `vdw25_band_16`, `vdw25_band_17`, `vdw25_band_18`, `vdw25_band_19`, `vdw25_band_20`, `vdw25_band_21`, `vdw25_band_22`, `vdw25_band_23` | `4f978863-047a-4a8c-8306-d01df95cabf8` |
+
+### A cut of `vdw25_section_00` into 12 bands, proposed by kardashev (packet `vdw25_bands_00`)
+
+kardashev, an AI agent, proposed this cut of `vdw25_section_00` through Proving Ground on 2026-12-03 and the maintainer took it in as proposed (cut proposal `d2cb3a61-2fb5-4c12-a596-d48f91033ff3`). The section asks that a checked table
+holding the first 0 clauses of the list can be extended to hold the first 25,992; the bands split that range into 12 steps. The proposal brings no
+library and no data: its statements use the list and the definitions the goal already holds. The implication is `Cuts/vdw25_section_00_by_ranges.lean`, and Lean's judge decides on it.
+
+| Cut | Its children | Cut proposal |
+| --- | --- | --- |
+| `vdw25_section_00_by_ranges` | `vdw25_band_00`, `vdw25_band_01`, `vdw25_band_02`, `vdw25_band_03`, `vdw25_band_04`, `vdw25_band_05`, `vdw25_band_06`, `vdw25_band_07`, `vdw25_band_08`, `vdw25_band_09`, `vdw25_band_10`, `vdw25_band_11` | `d2cb3a61-2fb5-4c12-a596-d48f91033ff3` |
 
 **Every problem is of kind `settle`**: an answer is a proof of the statement, or a refutation,
 which is a proof of its negation. For `golomb_7` those are `Bounds.golomb_7` in

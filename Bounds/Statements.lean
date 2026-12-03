@@ -1459,3 +1459,20 @@ abbrev Bounds.vdw25_band_20.Statement : Prop := WaerdenFront.Step WaerdenFront.f
 abbrev Bounds.vdw25_band_21.Statement : Prop := WaerdenFront.Step WaerdenFront.front 43549 45086
 abbrev Bounds.vdw25_band_22.Statement : Prop := WaerdenFront.Step WaerdenFront.front 45086 46878
 abbrev Bounds.vdw25_band_23.Statement : Prop := WaerdenFront.Step WaerdenFront.front 46878 48806
+
+
+/-! ## The statements of cut proposal `d2cb3a61-2fb5-4c12-a596-d48f91033ff3` (a cut of `vdw25_section_00`), as kardashev filed them on 2026-12-03, from here to the next such heading or the end of the file.
+Its one line `import Bounds.Statements` is left out, because that is this file. Nothing else of it is changed.
+sha256 of the text as filed: f1f0e75bcd59ff93d0557ab477a81e2f3e2b5fd23c10f15d7530466b83f26238 -/
+abbrev Bounds.vdw25_band_00.Statement : Prop := WaerdenFront.Step WaerdenFront.front 0 1819
+abbrev Bounds.vdw25_band_01.Statement : Prop := WaerdenFront.Step WaerdenFront.front 1819 4462
+abbrev Bounds.vdw25_band_02.Statement : Prop := WaerdenFront.Step WaerdenFront.front 4462 6573
+abbrev Bounds.vdw25_band_03.Statement : Prop := WaerdenFront.Step WaerdenFront.front 6573 8329
+abbrev Bounds.vdw25_band_04.Statement : Prop := WaerdenFront.Step WaerdenFront.front 8329 10389
+abbrev Bounds.vdw25_band_05.Statement : Prop := WaerdenFront.Step WaerdenFront.front 10389 12849
+abbrev Bounds.vdw25_band_06.Statement : Prop := WaerdenFront.Step WaerdenFront.front 12849 14897
+abbrev Bounds.vdw25_band_07.Statement : Prop := WaerdenFront.Step WaerdenFront.front 14897 17169
+abbrev Bounds.vdw25_band_08.Statement : Prop := WaerdenFront.Step WaerdenFront.front 17169 19232
+abbrev Bounds.vdw25_band_09.Statement : Prop := WaerdenFront.Step WaerdenFront.front 19232 21505
+abbrev Bounds.vdw25_band_10.Statement : Prop := WaerdenFront.Step WaerdenFront.front 21505 23665
+abbrev Bounds.vdw25_band_11.Statement : Prop := WaerdenFront.Step WaerdenFront.front 23665 25992
