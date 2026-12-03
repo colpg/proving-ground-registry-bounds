@@ -716,3 +716,729 @@ abbrev Bounds.vdw25_band_28.Statement : Prop := WaerdenFront.Step WaerdenFront.f
 abbrev Bounds.vdw25_band_29.Statement : Prop := WaerdenFront.Step WaerdenFront.front 59836 61370
 abbrev Bounds.vdw25_band_30.Statement : Prop := WaerdenFront.Step WaerdenFront.front 61370 63176
 abbrev Bounds.vdw25_band_31.Statement : Prop := WaerdenFront.Step WaerdenFront.front 63176 63177
+
+
+/-! ## The library of cut proposal `0b8762a7-2aa4-47c5-97b8-6e1e5cae606c` (a cut of `vdw_4_3`), as kardashev filed it on 2026-12-02, from here to the next such heading or the end of the file.
+It was filed with no import line, and nothing of it is changed. It stands inside a `section`: some of its lines open namespaces outside every block, and the section ends that where it ends.
+sha256 of the text as filed: c9256d94d340296c45209355cac8d6d5d2604cb8ca3444991cbdad5fd9e70de6 -/
+section
+open LeapsInBounds.VanDerWaerden
+namespace KardashevFourColors
+
+/-- If a restricted palette on an arithmetic progression preserves equality of the sampled colors,
+a smaller van der Waerden bound transfers directly to the full coloring. -/
+theorem transfer {r n N : Nat} {c : Nat → Fin 4} (bound : UpperBound r 3 n)
+    (start gap : Nat) (positive : 0<gap) (size : start+(n-1)*gap<N) (rename : Fin 4 → Fin r)
+    (faithful : ∀ i<n, ∀ j<n, rename (c (start+i*gap))=rename (c (start+j*gap)) →
+        c (start+i*gap)=c (start+j*gap)) : HasMonoAP 4 3 N c := by
+  obtain ⟨a,d,hd,limit,mono⟩:=bound (fun i=>rename (c (start+i*gap)))
+  have hlim : a+2*d<n:=limit
+  refine ⟨start+a*gap,d*gap,Nat.mul_pos hd positive,?_,?_⟩
+  · change start+a*gap+2*(d*gap)<N
+    calc
+      _ = start+(a+2*d)*gap := by ring
+      _ ≤ start+(n-1)*gap := Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega)) _
+      _ < N := size
+  · intro i hi
+    have hi' : i≤2:=by omega
+    have ih : a+i*d<n:=Nat.lt_of_le_of_lt (Nat.add_le_add_left (Nat.mul_le_mul_right d hi') _) hlim
+    have eq:=faithful (a+i*d) ih a (by omega) (mono _ hi)
+    convert eq using 2
+    ring
+
+def dropColor {n : Nat} (nonempty : 0<n) (missing x : Fin (n+1)) : Fin n :=
+  ⟨if x.val<missing.val then x.val else x.val-1,by
+    have := x.isLt;have := missing.isLt;split <;> omega⟩
+
+theorem omit_inj {n : Nat} (nonempty : 0<n) {missing x y : Fin (n+1)}
+    (hx : x≠missing) (hy : y≠missing) (eq : dropColor nonempty missing x=dropColor nonempty missing y) : x=y := by
+  have a : x.val≠missing.val:=fun h=>hx (Fin.ext h)
+  have b : y.val≠missing.val:=fun h=>hy (Fin.ext h)
+  have same:=congrArg Fin.val eq
+  change (if x.val<missing.val then x.val else x.val-1)=(if y.val<missing.val then y.val else y.val-1) at same
+  apply Fin.ext
+  split at same <;> split at same <;> omega
+
+theorem every_color {N start gap : Nat} (small : Bounds.vdw_3_3.Statement)
+    {c : Nat → Fin 4} (no : ¬HasMonoAP 4 3 N c)
+    (positive : 0<gap) (within : start+26*gap<N) (col : Fin 4) :
+    ∃ i<27, c (start+i*gap)=col := by
+  by_contra! missing
+  apply no
+  apply transfer small start gap positive within (dropColor (n:=3) (by decide) col)
+  intro i hi j hj eq
+  exact omit_inj _ (missing i hi) (missing j hj) eq
+
+theorem every_two_colors {N start gap : Nat} (small : Bounds.vdw_2_3.Statement)
+    {c : Nat → Fin 4} (no : ¬HasMonoAP 4 3 N c)
+    (positive : 0<gap) (within : start+8*gap<N) (u v : Fin 4) (diff : u≠v) :
+    ∃ i<9, c (start+i*gap)=u ∨ c (start+i*gap)=v := by
+  classical
+  by_contra missing
+  have avoid (i : Nat) (hi : i<9) : c (start+i*gap)≠u ∧ c (start+i*gap)≠v :=
+    ⟨fun e=>missing ⟨i,hi,Or.inl e⟩,fun e=>missing ⟨i,hi,Or.inr e⟩⟩
+  let f:=dropColor (n:=3) (by decide) u
+  let g:=dropColor (n:=2) (by decide) (f v)
+  have second (i : Nat) (hi : i<9) : f (c (start+i*gap))≠f v := by
+    intro h;exact (avoid i hi).2 (omit_inj _ (avoid i hi).1 (Ne.symm diff) h)
+  apply no
+  apply transfer small start gap positive within (fun x=>g (f x))
+  intro i hi j hj eq
+  exact omit_inj _ (avoid i hi).1 (avoid j hj).1 (omit_inj _ (second i hi) (second j hj) eq)
+end KardashevFourColors
+
+open LeapsInBounds.VanDerWaerden
+namespace KardashevFourColors
+def weight : List (Fin 4) → Nat
+| [] => 0
+| a::rest => a.val * 4^rest.length + weight rest
+
+theorem weight_bound (xs : List (Fin 4)) : weight xs < 4^xs.length := by
+  induction xs with
+  | nil => decide
+  | cons a xs ih =>
+    have ha:a.val≤3:=by have := a.isLt;omega
+    have upper:=Nat.mul_le_mul_right (4^xs.length) ha
+    simp only [weight,List.length_cons,pow_succ]
+    omega
+
+theorem leading {a b : Fin 4} (lt : a.val<b.val) (xs ys : List (Fin 4)) (len : xs.length=ys.length) :
+    weight (a::xs)<weight (b::ys) := by
+  have bnd:=weight_bound xs
+  have le:=Nat.mul_le_mul_right (4^xs.length) lt
+  change (a.val+1)*(4^xs.length)≤b.val*(4^xs.length) at le
+  rw [Nat.add_mul] at le
+  simp only [weight,←len]
+  omega
+
+theorem switch_smaller (low high : Fin 4) (less : low.val<high.val) (pre tail : List (Fin 4))
+    (absent : low∉pre) :
+    weight ((pre++high::tail).map (Equiv.swap low high))<weight (pre++high::tail) := by
+  induction pre with
+  | nil =>
+    simp only [List.nil_append,List.map_cons,Equiv.swap_apply_right]
+    exact leading less _ _ (by simp)
+  | cons x pre ih =>
+    have nx:x≠low:=by intro h;exact absent (by simp [h])
+    by_cases highest : x=high
+    · subst x
+      simp only [List.cons_append,List.map_cons,Equiv.swap_apply_right]
+      exact leading less _ _ (by simp)
+    · have e : Equiv.swap low high x=x:=Equiv.swap_apply_of_ne_of_ne nx highest
+      have below:=ih (fun h=>absent (List.mem_cons_of_mem _ h))
+      simp only [List.cons_append,List.map_cons,e,weight,List.length_map]
+      omega
+
+def Canonical (xs : List (Fin 4)) : Prop :=
+  ∀ pre high tail, xs=pre++high::tail → ∀ low : Fin 4, low.val+1=high.val → low∈pre
+
+theorem canonical_exists (xs : List (Fin 4)) :
+    ∃ f : Fin 4 → Fin 4, Function.Injective f ∧ Canonical (xs.map f) := by
+  classical
+  let possible (v : Nat) := ∃ f : Fin 4 → Fin 4, Function.Injective f ∧ weight (xs.map f)=v
+  have somePossible : ∃ v, possible v := ⟨_,id,Function.injective_id,rfl⟩
+  obtain ⟨f,inj,chosen⟩ := Nat.find_spec somePossible
+  refine ⟨f,inj,?_⟩
+  intro pre high tail form low diff
+  by_contra absent
+  let newPal := Equiv.swap low high ∘ f
+  have next : possible (weight (xs.map newPal)) := ⟨newPal,(Equiv.swap low high).injective.comp inj,rfl⟩
+  have min:=Nat.find_min' somePossible next
+  rw [←chosen] at min
+  have changeMap : xs.map newPal=(xs.map f).map (Equiv.swap low high) := by simp [newPal,List.map_map]
+  rw [changeMap,form] at min
+  exact (Nat.not_lt_of_le min) (switch_smaller low high (by omega) pre tail absent)
+end KardashevFourColors
+
+open LeapsInBounds.VanDerWaerden
+namespace KardashevFourColors
+abbrev Digit := Fin 4
+abbrev Lit := Nat × Bool
+def v (i : Nat) (col : Digit) : Nat := 1+4*i+col.val
+def valuation (c : Nat→Digit) (number : Nat) := decide ((c ((number-1)/4)).val = (number-1)%4)
+theorem val_at (c : Nat→Digit) (i : Nat) (col : Digit) : valuation c (v i col)=decide (c i=col) := by
+  have h:=col.isLt
+  have q:(v i col-1)/4=i:=by unfold v;omega
+  have r:(v i col-1)%4=col.val:=by unfold v;omega
+  simp [valuation,q,r,Fin.val_inj]
+def Holds (c : Nat→Digit) (ls : List Lit) := ∃ l∈ls,valuation c l.1=l.2
+def palette : List Digit := [0,1,2,3]
+theorem palette_full (x : Digit) : x∈palette := by fin_cases x <;> decide
+inductive Row where
+| cover (i : Nat)
+| unique (i : Nat) (a b : Digit)
+| triple (start step : Nat) (col : Digit)
+| long (start step : Nat) (col : Digit)
+| short (start step : Nat) (a b : Digit)
+| before (pre : List Nat) (i : Nat) (low high : Digit)
+
+def Row.clause : Row → List Lit
+| .cover i => palette.map fun c=>(v i c,true)
+| .unique i a b => [(v i a,false),(v i b,false)]
+| .triple a d c => (List.range 3).map fun j=>(v (a+j*d) c,false)
+| .long a d c => (List.range 27).map fun j=>(v (a+j*d) c,true)
+| .short a d c e => (List.range 9).flatMap fun j=>[(v (a+j*d) c,true),(v (a+j*d) e,true)]
+| .before pre i low high => (v i high,false)::pre.map fun j=>(v j low,true)
+
+def Row.Valid (order : List Nat) : Row → Prop
+| .cover _ => True
+| .unique _ a b => a≠b
+| .triple a d _ => 0<d ∧ a+2*d<76
+| .long a d _ => 0<d ∧ a+26*d<76
+| .short a d c e => 0<d ∧ a+8*d<76 ∧ c≠e
+| .before pre i low high => low.val+1=high.val ∧ ∃ tail, order=pre++i::tail
+
+theorem output_row (small2 : Bounds.vdw_2_3.Statement) (small3 : Bounds.vdw_3_3.Statement)
+    (order : List Nat) {c : Nat→Digit} (no : ¬HasMonoAP 4 3 76 c)
+    (ordered : Canonical (order.map c)) (row : Row) (ok : row.Valid order) : Holds c row.clause := by
+  cases row with
+  | cover i => exact ⟨(v i (c i),true),List.mem_map.mpr ⟨_,palette_full _,rfl⟩,by simp [val_at]⟩
+  | unique i a b =>
+    by_cases h:c i=a
+    · have other:c i≠b:=h ▸ ok
+      exact ⟨(v i b,false),by simp [Row.clause],by simp [val_at,other]⟩
+    · exact ⟨(v i a,false),by simp [Row.clause],by simp [val_at,h]⟩
+  | triple a d col =>
+    have diff : ∃ i<3,c (a+i*d)≠col := by
+      by_contra! all
+      exact no ⟨a,d,ok.1,ok.2,fun i hi=>(all i hi).trans (by simpa using (all 0 (by decide)).symm)⟩
+    obtain ⟨i,hi,e⟩:=diff
+    exact ⟨_,List.mem_map.mpr ⟨i,List.mem_range.mpr hi,rfl⟩,by simp [val_at,e]⟩
+  | long a d col =>
+    obtain ⟨i,hi,e⟩:=every_color small3 no ok.1 ok.2 col
+    exact ⟨_,List.mem_map.mpr ⟨i,List.mem_range.mpr hi,rfl⟩,by simp [val_at,e]⟩
+  | short a d col col2 =>
+    obtain ⟨i,hi,e⟩:=every_two_colors small2 no ok.1 ok.2.1 col col2 ok.2.2
+    rcases e with e|e
+    · exact ⟨(v (a+i*d) col,true),List.mem_flatMap.mpr ⟨i,List.mem_range.mpr hi,by simp⟩,by simp [val_at,e]⟩
+    · exact ⟨(v (a+i*d) col2,true),List.mem_flatMap.mpr ⟨i,List.mem_range.mpr hi,by simp⟩,by simp [val_at,e]⟩
+  | before pre i low high =>
+    by_cases hit:c i=high
+    · obtain ⟨diff,tail,part⟩:=ok
+      have form : order.map c=pre.map c++high::tail.map c:=by simp [part,hit]
+      obtain ⟨j,mem,eq⟩:=List.mem_map.mp (ordered (pre.map c) high _ form low diff)
+      exact ⟨(v j low,true),List.mem_cons_of_mem _ (List.mem_map.mpr ⟨j,mem,rfl⟩),by simp [val_at,eq]⟩
+    · exact ⟨(v i high,false),List.mem_cons_self,by simp [val_at,hit]⟩
+
+theorem four_implies_sat (small2 : Bounds.vdw_2_3.Statement) (small3 : Bounds.vdw_3_3.Statement)
+    (order : List Nat) (bad : ¬Bounds.vdw_4_3.Statement) :
+    ∃ color, ∀ row : Row, row.Valid order → Holds color row.clause := by
+  classical
+  obtain ⟨c,no⟩:=Classical.not_forall.mp bad
+  obtain ⟨f,inj,ordered⟩:=canonical_exists (order.map c)
+  let color := f ∘ c
+  have orderOK : Canonical (order.map color):=by simpa [color,List.map_map] using ordered
+  have no' : ¬HasMonoAP 4 3 76 color := by
+    rintro ⟨a,d,hd,b,m⟩
+    exact no ⟨a,d,hd,b,fun i hi=>inj (m i hi)⟩
+  exact ⟨color,output_row small2 small3 order no' orderOK⟩
+end KardashevFourColors
+
+open LeapsInBounds.VanDerWaerden
+namespace KardashevFourColors
+
+def order : List Nat := (List.range 76).map fun k=>if k%2=0 then 37-k/2 else 38+k/2
+
+def Row.allowed (r : Row) : Bool :=
+  match r with
+  | .cover _ => true
+  | .unique _ c e => decide (c≠e)
+  | .triple a d _ => decide (0<d ∧ a+2*d<76)
+  | .long a d _ => decide (0<d ∧ a+26*d<76)
+  | .short a d c e => decide (0<d ∧ a+8*d<76 ∧ c≠e)
+  | .before pre i low high =>
+      decide (low.val+1=high.val) && (order.take pre.length==pre) && (order[pre.length]?==some i)
+
+theorem Row.allowed_valid (r : Row) (h : r.allowed=true) : r.Valid order := by
+  cases r with
+  | cover _ => trivial
+  | unique _ _ _ | triple _ _ _ | long _ _ _ | short _ _ _ _ => simp only [Row.Valid];exact of_decide_eq_true h
+  | before pre i low high =>
+    simp only [Row.allowed,Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq] at h
+    refine ⟨h.1.1,order.drop (pre.length+1),?_⟩
+    obtain ⟨idx,atI⟩:=List.getElem?_eq_some_iff.mp h.2
+    calc
+      order = order.take pre.length ++ order.drop pre.length := (List.take_append_drop _ _).symm
+      _ = pre ++ i::order.drop (pre.length+1) := by rw [h.1.2,List.drop_eq_getElem_cons idx,atI]
+
+def rows : Array Row := Id.run do
+  let mut r : Array Row := #[]
+  for i in List.range 76 do
+    r:=r.push (.cover i)
+    for c in palette do
+      for e in palette do
+        if c<e then r:=r.push (.unique i c e)
+  for k in List.range 37 do
+    let d:=k+1
+    for a in List.range (76-2*d) do
+      for c in palette do r:=r.push (.triple a d c)
+  for k in List.range 9 do
+    let d:=k+1
+    for a in List.range (76-8*d) do
+      for c in palette do
+        for e in palette do
+          if c<e then r:=r.push (.short a d c e)
+  for k in List.range 2 do
+    let d:=k+1
+    for a in List.range (76-26*d) do
+      for c in palette do r:=r.push (.long a d c)
+  for k in List.range order.length do
+    let i:=order.getD k 0
+    for a in palette do
+      for b in palette do
+        if a.val+1=b.val then r:=r.push (.before (order.take k) i a b)
+  return r
+
+def initial : List (List Lit) := (rows.toList.filter Row.allowed).map Row.clause
+
+def NumericHolds (f : Nat→Bool) (cl : List Lit) := ∃ l∈cl, f l.1=l.2
+
+theorem initial_model (small2 : Bounds.vdw_2_3.Statement) (small3 : Bounds.vdw_3_3.Statement)
+    (bad : ¬Bounds.vdw_4_3.Statement) : ∃ f : Nat→Bool, ∀ cl∈initial,NumericHolds f cl := by
+  obtain ⟨c,model⟩:=four_implies_sat small2 small3 order bad
+  refine ⟨valuation c,?_⟩
+  intro cl mem;obtain ⟨row,registered,eq⟩:=List.mem_map.mp mem
+  exact eq ▸ model row (row.allowed_valid ((List.mem_filter.mp registered).2))
+end KardashevFourColors
+
+open LeapsInBounds.VanDerWaerden
+namespace KardashevFourColors
+
+abbrev Assigned := List (Nat × Digit)
+def Agree (c : Nat→Digit) (p : Assigned) := ∀ x∈p,c x.1=x.2
+def positions := order.take 9
+def projected := initial.filter fun ls=>ls.all fun l=>positions.contains ((l.1-1)/4)
+
+def readVar : Assigned → Nat → Option Bool
+| [],_ => none
+| (i,col)::rest,num =>
+    if (num-1)/4=i then some (decide (col.val=(num-1)%4)) else readVar rest num
+def maybe (p : Assigned) (l : Lit) : Bool :=
+  match readVar p l.1 with
+  | none => true
+  | some b => b==l.2
+
+theorem read_ok {c : Nat→Digit} {p : Assigned} (agree : Agree c p) {num : Nat} {b : Bool}
+    (known : readVar p num=some b) : valuation c num=b := by
+  induction p with
+  | nil => contradiction
+  | cons x rest ih =>
+    obtain ⟨i,col⟩:=x
+    have same : c i=col:=agree _ List.mem_cons_self
+    simp only [readVar] at known
+    split at known
+    next atI => cases known;simp [valuation,atI,same]
+    next => exact ih (fun x h=>agree x (List.mem_cons_of_mem _ h)) known
+
+def possible (p : Assigned) : Bool := projected.all fun ls=>ls.any (maybe p)
+
+theorem possible_of_agree {c : Nat→Digit} {p : Assigned} (agree : Agree c p)
+    (model : ∀ cl∈initial,NumericHolds (valuation c) cl) : possible p=true := by
+  apply List.all_eq_true.mpr
+  intro cl mem
+  obtain ⟨l,inCl,truth⟩:=model cl (List.mem_filter.mp mem).1
+  refine List.any_eq_true.mpr ⟨l,inCl,?_⟩
+  unfold maybe
+  split
+  · rfl
+  next b eq => simp [(read_ok agree eq).symm,truth]
+
+def extend : List Nat → Assigned → List Assigned
+| [],p => [p]
+| i::rest,p => palette.flatMap fun col=>
+    let q:=(i,col)::p
+    if possible q then extend rest q else []
+
+theorem extension {c : Nat→Digit} (model : ∀ cl∈initial,NumericHolds (valuation c) cl)
+    (todo : List Nat) (p : Assigned) (agree : Agree c p) : ∃ q∈extend todo p, Agree c q := by
+  induction todo generalizing p with
+  | nil => exact ⟨p,List.mem_singleton_self _,agree⟩
+  | cons i rest ih =>
+    have next : Agree c ((i,c i)::p) := by
+      intro x hx;rcases List.mem_cons.mp hx with e|e
+      · subst x;rfl
+      · exact agree _ e
+    obtain ⟨q,mem,good⟩:=ih ((i,c i)::p) next
+    refine ⟨q,List.mem_flatMap.mpr ⟨c i,palette_full _,?_⟩,good⟩
+    simpa [possible_of_agree next model] using mem
+
+def cases9 := extend positions []
+def pins (p : Assigned) := p.reverse.map fun (i,col) => [(v i col,true)]
+theorem upper_from_cases (small2 : Bounds.vdw_2_3.Statement) (small3 : Bounds.vdw_3_3.Statement)
+    (noCases : ∀ p∈cases9,¬∃ f : Nat→Bool, ∀ cl∈initial++pins p,NumericHolds f cl) :
+    Bounds.vdw_4_3.Statement := by
+  classical
+  by_contra bad
+  obtain ⟨c,ok⟩:=four_implies_sat small2 small3 order bad
+  have model (cl) (mem : cl∈initial) : NumericHolds (valuation c) cl := by
+    obtain ⟨r,registered,eq⟩:=List.mem_map.mp mem
+    exact eq ▸ ok r (r.allowed_valid (List.mem_filter.mp registered).2)
+  obtain ⟨p,case,agree⟩:=extension model positions [] (fun _ h=>by cases h)
+  apply noCases p case
+  refine ⟨valuation c,?_⟩;intro cl mem
+  rcases List.mem_append.mp mem with orig|pin
+  · exact model _ orig
+  · obtain ⟨⟨i,col⟩,atI,eq⟩:=List.mem_map.mp pin;subst cl
+    have same:c i=col:=agree _ (List.mem_reverse.mp atI)
+    exact ⟨_,List.mem_singleton_self _,by simp [val_at,same]⟩
+end KardashevFourColors
+
+namespace FourAPGeometry
+open KardashevFourColors
+inductive Witness where
+  | rule (row : Row)
+  | unit (i : Nat) (c : Digit)
+def read (code : Nat) : Witness :=
+  let a := (code >>> 3)%128
+  let b := (code >>> 10)%128
+  let c : Digit := ⟨(code >>> 17)%4,Nat.mod_lt _ (by decide)⟩
+  let e : Digit := ⟨(code >>> 19)%4,Nat.mod_lt _ (by decide)⟩
+  match code%8 with
+  | 0 => .rule (.cover a)
+  | 1 => .rule (.unique a c e)
+  | 2 => .rule (.triple a b c)
+  | 3 => .rule (.short a b c e)
+  | 4 => .rule (.long a b c)
+  | 5 => .rule (.before (order.take a) b c e)
+  | _ => .unit a c
+
+end FourAPGeometry
+
+open KardashevFourColors FourAPGeometry
+namespace FourAPCover
+
+def Ruled (p : Assigned) : Prop :=
+  ∀ color : Nat→Digit, (∀ r : Row, r.Valid order → KardashevFourColors.Holds color r.clause) → ¬ Agree color p
+
+theorem failed_rule (p : Assigned) (r : Row)
+    (allowed : r.allowed=true) (rejected : r.clause.all (fun l=> !(maybe p l))=true) : Ruled p := by
+  intro color model agree
+  obtain ⟨l,mem,truth⟩:=model r (r.allowed_valid allowed)
+  have present : maybe p l=true := by
+    unfold maybe
+    cases eq : readVar p l.1 with
+    | none=>rfl
+    | some b=>
+      have val : valuation color l.1=b:=read_ok agree eq
+      exact beq_iff_eq.mpr (val.symm.trans truth)
+  have impossible:=List.all_eq_true.mp rejected _ mem
+  change (!(maybe p l))=true at impossible
+  rw [present] at impossible
+  contradiction
+
+def rejected (p : Assigned) (code : Nat) := match read code with
+  | .rule r => r.allowed && r.clause.all (fun l=> !(maybe p l))
+  | .unit _ _=>false
+
+theorem rejected_sound {p code} (h : rejected p code=true) : Ruled p := by
+  unfold rejected at h
+  split at h
+  next r _ =>
+    exact failed_rule p r (Bool.and_eq_true_iff.mp h).1 (Bool.and_eq_true_iff.mp h).2
+  next => contradiction
+
+theorem split (p : Assigned) (i : Nat) (h0 : Ruled ((i,0)::p)) (h1 : Ruled ((i,1)::p))
+    (h2 : Ruled ((i,2)::p)) (h3 : Ruled ((i,3)::p)) : Ruled p := by
+  intro c model ag
+  have ext : Agree c ((i,c i)::p) := by
+    intro x mem
+    rcases List.mem_cons.mp mem with eq|old
+    · subst x;rfl
+    · exact ag _ old
+  generalize h : c i = v at ext
+  fin_cases v
+  · exact h0 c model ext
+  · exact h1 c model ext
+  · exact h2 c model ext
+  · exact h3 c model ext
+
+inductive Tree where
+  | dead (code : Nat)
+  | use (index : Nat)
+  | node (i : Nat) (a b c d : Tree)
+def Assumptions (cases : Nat→Assigned) := ∀ i, i<4455 → Ruled (cases i)
+def check (cases : Nat→Assigned) : Tree→Assigned→Bool
+  | .dead w,p=>rejected p w
+  | .use i,p=>decide (i<4455) && (cases i==p)
+  | .node i a b c d,p=>check cases a ((i,0)::p) && check cases b ((i,1)::p) &&
+    check cases c ((i,2)::p) && check cases d ((i,3)::p)
+theorem checked {cases t p} (h : check cases t p=true) (hs : Assumptions cases) : Ruled p := by
+  induction t generalizing p with
+  | dead w=>exact rejected_sound h
+  | use i=>
+    obtain ⟨lt,eq⟩:=Bool.and_eq_true_iff.mp h
+    exact (beq_iff_eq.mp eq) ▸ hs i (of_decide_eq_true lt)
+  | node i a b c d ia ib ic id=>
+    obtain ⟨abc,hd⟩:=Bool.and_eq_true_iff.mp h
+    obtain ⟨ab,hc⟩:=Bool.and_eq_true_iff.mp abc
+    obtain ⟨ha,hb⟩:=Bool.and_eq_true_iff.mp ab
+    exact split p i (ia ha) (ib hb) (ic hc) (id hd)
+
+theorem upper (small2 : Bounds.vdw_2_3.Statement) (small3 : Bounds.vdw_3_3.Statement)
+    (root : Ruled []) : Bounds.vdw_4_3.Statement := by
+  classical
+  by_contra bad
+  obtain ⟨c,model⟩:=four_implies_sat small2 small3 order bad
+  exact root c model (by intro x h;cases h)
+end FourAPCover
+
+open KardashevFourColors FourAPCover
+namespace FourAPCoverData
+set_option maxRecDepth 40000
+set_option maxHeartbeats 0
+private def packed (j : Nat) : Nat := (if j < 2224 then (if j < 1104 then (if j < 544 then (if j < 272 then (if j < 128 then (if j < 64 then (if j < 32 then (if j < 16 then 0xb9143a450a91439450a51438450a1143e050b8143a050a81436050981439050a41425050 else 0xaa14368509a143d850b61439850a6143585096143c850b21438850a2143485092143e450) else (if j < 48 then 0xa8540a150d8542615018543215088543f850be143b850ae14378509e143e850ba143a850 else 0xf9542e55039543a550a9540a550c95422550e15428550215420550f8542e15038543a150)) else (if j < 96 then (if j < 80 then 0xda54269501a54329508a543c950b2540c950e25428950225434950925404950c25420950 else 0xbe540f950ee542b9502e54379509e5407950ce5423950fa542e9503a543a950aa540a950) else (if j < 112 then 0x289436250189432250f4942d250349439250a49409250d4942525014943125084943f950 else 0xc19420650fc942f2503c943b250ac940b250dc94272501c94332508c943e25038943a250))) else (if j < 192 then (if j < 160 then (if j < 144 then 0x299432650f5942d650359439650a59409650c59421650f1942c650319438650a19408650 else 0xd29424a50129430a5082943f650bd940f650ed942b6502d94336508d943e65039943a650) else (if j < 176 then 0xb6940da50e69429a50269435a50969405a50c69421a50f2942ca50329438a50a29408a50 else 0xee942ba502e9437a509e9407a50ce9423a50fa940ea50ea940aa50da9406a50ca943da50)) else (if j < 224 then (if j < 208 then 0xc79421e50f3942ce50339438e50a39408e50d39424e50139430e5083943fa50be940fa50 else 0xfb940ee50eb940ae50db9406e50cb943de50b7940de50e79429e50279435e50979405e50) else (if j < 240 then 0xa42419090d4242509054243fe50bf940fe50ef942be502f9437e509f9407e50cf9423e50 else (if j < 256 then 0xdc24270905c243e090b8241e090e8242a090682436090982416090f4242d090742439090 else 0x55243c490b1241c490e12428490612434490912414490fc242f0907c243b090ac241b090))))) else (if j < 400 then (if j < 336 then (if j < 304 then (if j < 288 then 0xb9241e490e9242a490692436490992416490f5242d490752439490a52419490d52425490 else 0xf2242c890722434890922414890fd242f4907d243b490ad241b490dd24274905d243e490) else (if j < 320 then 0x7e24378909e2417890fa242e8907a24368909a2416890f6242d890762435890962415890 else 0xa72419c90d72425c9057243cc90b3241cc90e32428c90632434c90932414c90fe242f890)) else (if j < 368 then (if j < 352 then 0xdf2427c905f243ec90bb241ec90eb242ac906b2436c909b2416c90f7242dc90772439c90 else 0xa8641a190286436190986416190186432190886412190ff242fc907f243bc90af241bc90) else (if j < 384 then 0xec642b1906c640b190dc64271905c6407190cc64231904c643e190b8641e19038643a190 else 0x316438590a16418590216434590916414590116430590816410590fc642f1907c640f190))) else (if j < 464 then (if j < 432 then (if j < 416 then 0x79640e590e9642a59069640a590d96426590596406590c9642259049643c590b1641c590 else 0xbd641f5903d643b590ad641b5902d64375909d64175901d64335908d6413590f9642e590) else (if j < 448 then 0x1a64329908a6412990f2642c99072640c990d26424990526404990c2642099042643f590 else 0x7e640f990de64279905e6407990ce64239904e643e990ba641e9903a64369909a6416990)) else (if j < 496 then (if j < 480 then 0xb3641cd90336438d90a36418d90236434d90936414d90136430d90836410d90fe642f990 else 0xfb642ed907b640ed90eb642ad906b640ad90db6426d905b6406d90cb6422d904b643cd90) else (if j < 512 then 0x44a43fd90bf641fd903f643bd90af641bd902f6437d909f6417d901f6433d908f6413d90 else (if j < 528 then 0xc8a412290f4a42d29074a40d290e4a42929064a409290d4a42529054a405290c4a421290 else 0xdca4272905ca407290cca4232904ca43e29078a40e290e8a41a29028a43629058a406290)))))) else (if j < 816 then (if j < 672 then (if j < 608 then (if j < 576 then (if j < 560 then 0x21a43469091a41469011a43069081a410690fca42f2907ca40f290eca42b2906ca40b290 else 0x65a409690d5a42569055a405690c5a42169045a43c690b1a41c69031a438690a1a418690) else (if j < 592 then 0x79a40e690e9a41a69029a43669059a406690c9a412690f5a42d69075a40d690e5a429690 else 0xfda42f6907da40f690eda42b6906da40b690dda4276905da407690cda4236904da43e690)) else (if j < 640 then (if j < 624 then 0x56a405a90c6a421a9046a43ca90b2a41ca9032a434a9092a414a9012a430a9082a410a90 else 0x8ea413a90faa41ea903aa436a905aa406a90caa412a90f6a42da9076a40da90d6a425a90) else (if j < 656 then 0xd3a424e9053a404e90c3a420e9043a43fa90bea41fa903ea437a909ea417a901ea433a90 else 0x27a435e9097a415e9017a431e9087a411e90f3a42ce9073a40ce90e3a428e9063a408e90))) else (if j < 736 then (if j < 704 then (if j < 688 then 0x3ba43ae906ba40ae90dba416e901ba432e904ba43de90b7a41de9037a439e90a7a419e90 else 0xbfa41fe903fa43be90afa41be902fa437e909fa417e901fa433e908fa413e90fba41ee90) else (if j < 720 then 0xf4e42d39074e40d390e4e42939064e409390d4e42539054e405390c4e42139044e43fe90 else 0x4ce43e390b8e41e39038e43a390a8e41a39028e43639098e41639018e43239088e412390)) else (if j < 768 then (if j < 752 then 0x91e41479011e43079081e410790bce41f3903ce42b3906ce40b3909ce4173901ce423390 else 0xd5e42579055e405790c5e42179045e43c790b1e41c79031e438790a1e41879021e434790) else (if j < 784 then 0x29e43679099e41679019e43279089e412790f5e42d79075e40d790e5e42979065e409790 else (if j < 800 then 0x3de42b7906de40b7909de4177901de4237904de43e790b9e41e79039e43a790a9e41a790 else 0xc6e421b9046e43cb90b2e41cb9032e434b9092e414b9012e430b9082e410b90bde41f790))))) else (if j < 960 then (if j < 880 then (if j < 848 then (if j < 832 then 0x3ae436b909ae416b901ae432b908ae412b90f6e42db9076e40db90d6e425b9056e405b90 else 0x53e404f90c3e420f9043e42fb907ee40fb909ee417b901ee423b904ee43eb90bae41eb90) else (if j < 864 then 0x97e415f9017e431f9087e411f90f3e42cf9073e40cf90e3e428f9063e408f90d3e424f90 else 0xdbe426f905be406f90cbe422f904be43df90b7e41df9037e439f90a7e419f9027e435f90)) else (if j < 912 then (if j < 896 then 0xafe41bf902fe427f905fe407f908fe413f90fbe42ef907be40ef90ebe42af906be40af90 else 0xe54129504e1412850461413e104b8411e104e8412a104684139104a4412ff907fe40ff90) else (if j < 928 then 0xf6412d904e64129904f2412c904724138904a24118904f9412e50479413a504a9411a504 else (if j < 944 then 0x648135204948115204fe412f9047e413b904ae411b904fa412e9047a413a904aa411a904 else 0xac811b204dc81272045c813e20478813a20468813620458813d204b4811d204e48129204)))) else (if j < 1024 then (if j < 992 then (if j < 976 then 0xd5812560455813c604b1811c604e18128604618134604918114604fc812f2047c813b204 else 0x6d81376049d8117604f9811e604e9811a604d98116604f5812d604758139604a58119604) else (if j < 1008 then 0x968115a04f2812ca04728138a04a28118a04d28124a0452813f604bd811f604ed812b604 else 0xde8127a045e813ea047a813aa046a8136a045a813da04b6811da04e68129a04668135a04)) else (if j < 1056 then (if j < 1040 then 0x57813ce04b3811ce04e38128e04638134e04938114e04fe812fa047e813ba04ae811ba04 else 0x9f8117e04fb811ee04eb811ae04db8116e04f7812de04778139e04a78119e04d78125e04) else (if j < 1072 then 0x68510a144c85122144485139144a4510914484513fe04bf811fe04ef812be046f8137e04 else (if j < 1088 then 0xb2511c944325138944a25118944225130944825110944f8512e14478510e144e8512a144 else 0xea512a9446a510a944ca51229444a513d944b6510d944e6512994426513194486513c944))))))) else (if j < 1664 then (if j < 1376 then (if j < 1232 then (if j < 1168 then (if j < 1136 then (if j < 1120 then 0x44913f944be511f9443e513b944ae511b9442e51339448e5113944fa512e9447a510e944 else 0xc89112244f4912d24474910d244e49129244649109244d49125244549105244c49121244) else (if j < 1152 then 0xdc91272445c9107244cc91232444c913e24478910e244e8911a244289136244589106244 else 0x229134a44929114a44129130a44829110a44fc912f2447c910f244ec912b2446c910b244)) else (if j < 1200 then (if j < 1184 then 0x669109a44d69125a44569105a44c69121a4446913ca44b2911ca44329138a44a29118a44 else 0x7a910ea44ea911aa442a9136a445a9106a44ca9112a44f6912da4476910da44e69129a44) else (if j < 1216 then 0xfe912fa447e910fa44ee912ba446e910ba44de9127a445e9107a44ce9123a444e913ea44 else 0x47913ce44b3911ce44339138e44a39118e44239134e44939114e44139130e44839110e44))) else (if j < 1296 then (if j < 1264 then (if j < 1248 then 0xcb9112e44f7912de4477910de44e79129e44679109e44d79125e44579105e44c79121e44 else 0xdf9127e445f9107e44cf9123e444f913ee447b910ee44eb911ae442b9136e445b9106e44) else (if j < 1280 then 0xf4612d184346139184a46109184c46121184ff912fe447f910fe44ef912be446f910be44 else 0x6c610b184cc61231844c613e184b8611e18438613a184a8611a184286132184886112184)) else (if j < 1328 then (if j < 1312 then 0xb1611c584316138584a16118584216130584816110584fc612f1847c610f184ec612b184 else 0xe9612a58469610a584c9612258449613d584b5610d584e5612958425613158485613c584) else (if j < 1344 then 0x42613f584bd611f5843d613b584ad611b5842d61335848d6113584f9612e58479610e584 else (if j < 1360 then 0x7a610e984ca61229844a613d984b6610d984c66121984f2612c98472610c984c26120984 else 0xe36128d84636108d84c36120d8443613f984be611f9843e61339848e6113984fa612e984))))) else (if j < 1520 then (if j < 1440 then (if j < 1408 then (if j < 1392 then 0x2b6132d848b6112d84f7612dd84376139d84a76109d84c76121d84f3612cd8473610cd84 else 0x7f610fd84ef612bd846f610bd84cf6123d844f613ed84bb611ed843b613ad84ab611ad84) else (if j < 1424 then 0xb4a11d28434a139284a4a11928424a13528494a11528414a13128484a111284ff612fd84 else 0x1ca1332848ca113284f8a11e28438a13a28468a10a284d8a11628418a13228448a13d284)) else (if j < 1472 then (if j < 1456 then 0x51a104684c1a12068441a13f284bca11f2843ca13b284aca11b2842ca1372849ca117284 else 0x95a11568415a13168485a111684f1a12c68471a10c684e1a12868461a108684d1a124684) else (if j < 1488 then 0x69a10a684d9a11668419a13268449a13d684b5a11d68435a139684a5a11968425a135684 else (if j < 1504 then 0x3da13b684ada11b6842da1376849da1176841da1336848da113684f9a11e68439a13a684 else 0x86a111a84f2a12ca8472a10ca84d2a124a8452a104a84c2a120a8442a13f684bda11f684)))) else (if j < 1584 then (if j < 1552 then (if j < 1536 then 0x7aa10ea84daa116a841aa132a844aa13da84b6a11da8436a135a8496a115a8416a131a84 else 0x13a130e8483a110e84fea12fa847ea10fa84dea127a845ea107a84cea123a844ea13ea84) else (if j < 1568 then 0x57a105e84c7a121e8447a13ce84b3a11ce8433a138e84a3a118e8423a134e8493a114e84 else 0x2ba136e845ba106e84cba112e84f7a12de8477a10de84e7a129e8467a109e84d7a125e84)) else (if j < 1616 then (if j < 1600 then 0xefa12be846fa10be84dfa127e845fa107e84cfa123e844fa13ee847ba10ee84eba11ae84 else 0x34e139384a4e11938424e13538494e11538414e13138484e111384ffa12fe847fa10fe84) else (if j < 1632 then 0x78e10e384e8e12a38468e10a384d8e12638458e106384c8e12238448e13d384b4e11d384 else (if j < 1648 then 0xc1e12078441e12f3847ce10f384ace11b3842ce1273845ce1073848ce113384f8e12e384 else 0x15e13178485e111784f1e12c78471e10c784e1e12878461e108784d1e12478451e104784)))))) else (if j < 1936 then (if j < 1792 then (if j < 1728 then (if j < 1696 then (if j < 1680 then 0x59e106784c9e12278449e13d784b5e11d78435e139784a5e11978425e13578495e115784 else 0x2de1277845de1077848de113784f9e12e78479e10e784e9e12a78469e10a784d9e126784) else (if j < 1712 then 0xf2e12cb8472e10cb84d2e124b8452e104b84c2e120b8442e12f7847de10f784ade11b784 else 0x5ae106b84cae122b844ae13db84b6e11db8436e135b8496e115b8416e131b8486e111b84)) else (if j < 1760 then (if j < 1744 then 0x83e110f84bee11fb843ee127b845ee107b848ee113b84fae12eb847ae10eb84dae126b84 else 0xc7e121f8447e13cf84b3e11cf8433e138f84a3e118f8423e134f8493e114f8413e130f84) else (if j < 1776 then 0x1be132f848be112f84f7e12df8477e10df84e7e129f8467e109f84d7e125f8457e105f84 else 0x9fe117f841fe123f844fe13ef84bbe11ef843be13af84abe11af842be136f849be116f84))) else (if j < 1856 then (if j < 1824 then (if j < 1808 then 0x624508914f8452e11478450e114e8452a11468450a114bfe11ff843fe12bf846fe10bf84 else 0x6e450b914fa452e9147a450e914ea452a9146a450a914f2452c91472450c914e24528914) else (if j < 1840 then 0x1c853e21478850e214e8851a214288536214588506214fe452f9147e450f914ee452b914 else 0x228534a14928514a1412853f214bc851f2143c853b214ac851b2142c85372149c8517214)) else (if j < 1888 then (if j < 1872 then 0xfa851ea143a853aa146a850aa14da8516a141a853ca14b2851ca14328538a14a28518a14 else 0xd38524e14538504e14fe852fa147e850fa14ee852ba146e850ba14de8527a145e8507a14) else (if j < 1904 then 0x7b850ee14eb851ae142b8536e145b8506e14f3852ce1473850ce14e38528e14638508e14 else (if j < 1920 then 0x98153205488153fe14bf851fe143f853be14af851be142f8537e149f8517e141f853ee14 else 0x9a15328548a153c854b21538854a2153485492153085482153e054b8153a054a81536054))))) else (if j < 2080 then (if j < 2000 then (if j < 1968 then (if j < 1952 then 0x28553215488553f854be153b854ae15378549e15338548e153e854ba153a854aa1536854 else 0x2a55329548a553c954b2550c954e2552895422553095482553e154b8550e154e8552a154) else (if j < 1984 then 0xd89506254c8953f954be550f954ee552b9542e55339548e553e954ba550e954ea552a954 else 0x82953f254bc950f254ec952b2542c95372549c9507254cc9523254f8950e254e8950a254)) else (if j < 2032 then (if j < 2016 then 0x3a953aa542a9536a541a9532a54f2952ca54329538a54a29508a54d29524a54129530a54 else 0x939504e54c39520e54fe952fa543e953ba54ae950ba54de9527a541e9533a548e953ea54) else (if j < 2048 then 0xcf9523e54fb950ee54eb950ae54db9506e54cb953ce54b3950ce54e39528e54239534e54 else (if j < 2064 then 0x682536094982516094c8252209448253fe54bf950fe54ef952be542f9537e549f9507e54 else 0xbc251f094ec252b0946c25370949c2517094cc25230944c253e094b8251e094e8252a094)))) else (if j < 2144 then (if j < 2112 then (if j < 2096 then 0xda25268945a25328948a2512894f2252c894722534894922514894c2252089442253f094 else 0x532530c94832510c94fe252f8947e25378949e2517894ce25238944e253e894ba251e894) else (if j < 2128 then 0xab251ac94db2526c945b2532c948b2512c94f3252cc94732538c94a32518c94d32524c94 else 0xff252fc947f253bc94af251bc94df2527c945f2533c948f2513c94fb252ec947b253ac94)) else (if j < 2176 then (if j < 2160 then 0x6c650b194cc65231944c653e194b8651e19438653a194a8651a194286532194886512194 else 0xca65229944a653c994b2651c994326530994826510994fc652f1947c650f194ec652b194) else (if j < 2192 then 0x636508d94c36520d9443653f994be651f9943e65339948e6513994fa652e9947a650e994 else (if j < 2208 then 0xbb651ed943b653ad94ab651ad942b6532d948b6512d94f3652cd9473650cd94e36528d94 else 0x58a506294c8a512294ff652fd947f650fd94ef652bd946f650bd94cf6523d944f653ed94)))))))) else (if j < 3344 then (if j < 2784 then (if j < 2496 then (if j < 2352 then (if j < 2288 then (if j < 2256 then (if j < 2240 then 0x6ca50b294dca5272945ca507294cca5232944ca53e29478a50e294e8a51a29428a536294 else 0xb2a51ca9432a534a9492a514a9412a530a9482a510a94fca52f2947ca50f294eca52b294) else (if j < 2272 then 0xdea527a945ea507a94cea523a944ea53ea947aa50ea94daa516a941aa532a944aa53ca94 else 0x33a538e94a3a518e9423a534e9493a514e9413a530e9483a510e94fea52fa947ea50fa94)) else (if j < 2320 then (if j < 2304 then 0x8fa513e94fba51ee943ba53ae946ba50ae94dba516e941ba532e944ba53ce94b3a51ce94 else 0xc8e52239448e53fe94bfa51fe943fa53be94afa51be942fa537e949fa517e941fa533e94) else (if j < 2336 then 0x5ce5073948ce513394f8e52e39478e50e394e8e52a39468e50a394d8e52639458e506394 else 0x72e50cb94d2e524b9452e504b94c2e520b9442e52f3947ce50f394ace51b3942ce527394))) else (if j < 2416 then (if j < 2384 then (if j < 2368 then 0x1ee523b944ee53eb94bae51eb943ae536b949ae516b941ae532b948ae512b94f2e52cb94 else 0xe3e528f9463e508f94d3e524f9453e504f94c3e520f9443e52fb947ee50fb949ee517b94) else (if j < 2400 then 0x3be53af94abe51af942be536f949be516f941be532f948be512f94f3e52cf9473e50cf94 else 0xa44909124bfe51ff943fe52bf946fe50bf949fe517f941fe523f944fe53ef94bbe51ef94)) else (if j < 2448 then (if j < 2432 then 0xec492b1246c490b124f8492e12478490e124e8492a12468490a124f4492d124344939124 else 0x354939524a54909524f1492c52471490c524e14928524614908524fc492f1247c490f124) else (if j < 2464 then 0x7d490f524ed492b5246d490b524f9492e52479490e524e9492a52469490a524f5492d524 else (if j < 2480 then 0xf6492d924364939924a64909924f2492c92472490c924e24928924624908924fd492f524 else 0xfe492f9247e490f924ee492b9246e490b924fa492e9247a490e924ea492a9246a490a924))))) else (if j < 2640 then (if j < 2560 then (if j < 2528 then (if j < 2512 then 0x6b490ad24f7492dd24374939d24a74909d24f3492cd2473490cd24e34928d24634908d24 else 0x548905224ff492fd247f490fd24ef492bd246f490bd24fb492ed247b490ed24eb492ad24) else (if j < 2544 then 0x6c890b224dc89272245c8907224f4892d22474890d224e48929224648909224d48925224 else 0x71890c624e18928624618908624d18924624518904624fc892f2247c890f224ec892b224)) else (if j < 2592 then (if j < 2576 then 0x5d8907624f5892d62475890d624e58929624658909624d58925624558905624f1892c624 else 0x628908a24d28924a24528904a24fd892f6247d890f624ed892b6246d890b624dd8927624) else (if j < 2608 then 0x76890da24e68929a24668909a24d68925a24568905a24f2892ca2472890ca24e28928a24 else (if j < 2624 then 0x538904e24fe892fa247e890fa24ee892ba246e890ba24de8927a245e8907a24f6892da24 else 0x678909e24d78925e24578905e24f3892ce2473890ce24e38928e24638908e24d38924e24)))) else (if j < 2704 then (if j < 2672 then (if j < 2656 then 0x7f890fe24ef892be246f890be24df8927e245f8907e24f7892de2477890de24e78929e24 else 0x58c906324f4c92d32474c90d324e4c92932464c909324d4c92532454c905324ff892fe24) else (if j < 2688 then 0xacc91b3242cc9273245cc907324f8c92e32478c90e324e8c92a32468c90a324d8c926324 else 0x15c93c724b1c91c72431c938724a1c91872421c93472491c91472411c92f3247cc90f324)) else (if j < 2736 then (if j < 2720 then 0x29c93672499c91672419c93d724b5c91d72435c939724a5c91972425c93572495c915724 else 0xbdc91f7243dc92b7246dc90b7249dc9177241dc93e724b9c91e72439c93a724a9c91a724) else (if j < 2752 then 0xd6c925b2456c905b24f2c92cb2472c90cb24e2c928b2462c908b24d2c924b2452c904b24 else (if j < 2768 then 0xeac92ab246ac90ab24dac926b245ac906b24f6c92db2476c90db24e6c929b2466c909b24 else 0x93c914f2413c92fb247ec90fb24aec91bb242ec927b245ec907b24fac92eb247ac90eb24)))))) else (if j < 3056 then (if j < 2912 then (if j < 2848 then (if j < 2816 then (if j < 2800 then 0xa7c919f2427c935f2497c915f2417c93cf24b3c91cf2433c938f24a3c918f2423c934f24 else 0xbbc91ef243bc93af24abc91af242bc936f249bc916f241bc93df24b7c91df2437c939f24) else (if j < 2832 then 0xd41925064541931064841911064bfc91ff243fc92bf246fc90bf249fc917f241fc93ef24 else 0x78193a064a8191a064d81926064581932064881912064f4192d064741939064a41919064)) else (if j < 2880 then (if j < 2864 then 0x821910864fc192f0647c193b064ac191b064dc19270645c19330648c1913064f8192e064 else 0xd61925864561931864861911864f2192c864721938864a21918864d21924864521930864) else (if j < 2896 then 0x7a193a864aa191a864da19268645a19328648a1912864f6192d864761939864a61919864 else 0x831910c64fe192f8647e193b864ae191b864de19278645e19338648e1913864fa192e864))) else (if j < 2976 then (if j < 2944 then (if j < 2928 then 0xd71925c64571931c64871911c64f3192cc64731938c64a31918c64d31924c64531930c64 else 0x7b193ac64ab191ac64db1926c645b1932c648b1912c64f7192dc64771939c64a71919c64) else (if j < 2960 then 0xc45921164ff192fc647f193bc64af191bc64df1927c645f1933c648f1913c64fb192ec64 else 0xb8591e16438593a164a8591a164285932164885912164f4592d164345939164a45909164)) else (if j < 3008 then (if j < 2992 then 0x225930964825910964fc592f1647c590f164ec592b1646c590b164cc59231644c593e164 else 0x4a593d964b6590d964e6592996426593196486593c964b2591c964325938964a25918964) else (if j < 3024 then 0xae591b9642e59339648e5913964fa592e9647a590e964ea592a9646a590a964ca5922964 else (if j < 3040 then 0xf3592cd6473590cd64e35928d64635908d64c35920d6443593f964be591f9643e593b964 else 0x3b593ad64ab591ad642b5932d648b5912d64f7592dd64375939d64a75909d64c75921d64))))) else (if j < 3200 then (if j < 3120 then (if j < 3088 then (if j < 3072 then 0x849911264ff592fd647f590fd64ef592bd646f590bd64cf5923d644f593ed64bb591ed64 else 0xcc99232644c993d264b4991d264349939264a49919264249935264949915264149931264) else (if j < 3104 then 0x129930a64829910a64fc992f2647c990f264ec992b2646c990b264dc99272645c9907264 else 0x569905a64c69921a6446993ca64b2991ca64329938a64a29918a64229934a64929914a64)) else (if j < 3152 then (if j < 3136 then 0x9e9917a641e9933a648e9913a64f6992da6476990da64e69929a64669909a64d69925a64 else 0xd39924e64539904e64c39920e6443993fa64be991fa643e993ba64ae991ba642e9937a64) else (if j < 3168 then 0x279935e64979915e64179931e64879911e64f3992ce6473990ce64e39928e64639908e64 else (if j < 3184 then 0x6f990be64df9927e645f9907e64cf9923e644f993de64b7991de64379939e64a79919e64 else 0xa4d91936424d93536494d91536414d93136484d911364ff992fe647f990fe64ef992be64)))) else (if j < 3264 then (if j < 3232 then (if j < 3216 then 0xe8d92a36468d90a364d8d92636458d906364c8d92236448d93d364b4d91d36434d939364 else 0x42d92f3647cd90f364acd91b3642cd9273645cd9073648cd913364f8d92e36478d90e364) else (if j < 3248 then 0x86d911b64f2d92cb6472d90cb64e2d928b6462d908b64d2d924b6452d904b64c2d920b64 else 0xcad922b644ad93db64b6d91db6436d939b64a6d919b6426d935b6496d915b6416d931b64)) else (if j < 3296 then (if j < 3280 then 0x5ed907b648ed913b64fad92eb647ad90eb64ead92ab646ad90ab64dad926b645ad906b64 else 0x63d908f64d3d924f6453d904f64c3d920f6443d92fb647ed90fb64aed91bb642ed927b64) else (if j < 3312 then 0xa7d919f6427d935f6497d915f6417d931f6487d911f64f3d92cf6473d90cf64e3d928f64 else (if j < 3328 then 0xebd92af646bd90af64dbd926f645bd906f64cbd922f644bd93df64b7d91df6437d939f64 else 0x44292ff647fd90ff64afd91bf642fd927f645fd907f648fd913f64fbd92ef647bd90ef64))))))) else (if j < 3904 then (if j < 3616 then (if j < 3472 then (if j < 3408 then (if j < 3376 then (if j < 3360 then 0x4c293e0a478293a0a46829360a45829320a448293d0a47429390a46429350a45429310a4 else 0x45293c4a47129384a46129344a45129304a441293f0a47c293b0a46c29370a45c29330a4) else (if j < 3392 then 0x4d293e4a479293a4a46929364a45929324a449293d4a47529394a46529354a45529314a4 else 0x5629318a446293c8a47229348a45229308a442293f4a47d293b4a46d29374a45d29334a4)) else (if j < 3440 then (if j < 3424 then 0x43293f8a47e29378a45e29338a44e293e8a47a29368a45a29328a44a293d8a47629358a4 else 0x4b293dca4772939ca4672935ca4572931ca447293cca4732938ca4632934ca4532930ca4) else (if j < 3456 then 0xc4693fca47f293bca46f2937ca45f2933ca44f293eca47b293aca46b2936ca45b2932ca4 else 0x6c690b1a4cc69131a4f8691e1a438693a1a468690a1a4c869121a4f4690d1a4e469091a4))) else (if j < 3536 then (if j < 3504 then (if j < 3488 then 0x3569395a42569315a4f1691c5a43169385a46169085a4c169105a4fc691f1a43c693b1a4 else 0x7d690f5a4ed691b5a42d69335a44d693e5a479690e5a4e9691a5a42969325a449693d5a4) else (if j < 3520 then 0xce69139a4fa691e9a43a69329a44a693d9a43669319a4f2691c9a43269309a442693f5a4 else 0xf7690dda4e76909da4c7693cda473690cda4e36918da4236930da443693f9a47e690f9a4)) else (if j < 3568 then (if j < 3552 then 0xff691fda43f693bda46f690bda4cf6913da4fb691eda43b693ada46b690ada4cb6912da4 else 0xdca9172a41ca9332a44ca93d2a474a90d2a4e4a9192a424a9352a454a9052a4c4a9112a4) else (if j < 3584 then 0x71a90c6a4e1a9186a421a9346a451a9046a4c1a9106a4fca91f2a43ca93b2a46ca90b2a4 else (if j < 3600 then 0x5da9076a4cda9136a4f5a91d6a435a9396a465a9096a4d5a9156a415a9316a445a93c6a4 else 0x46a93caa472a90caa4d2a914aa412a930aa442a93f6a47da90f6a4eda91b6a42da9376a4))))) else (if j < 3760 then (if j < 3680 then (if j < 3648 then (if j < 3632 then 0x43a93faa47ea90faa4dea917aa41ea933aa44ea93daa476a90daa4d6a915aa416a931aa4 else 0x27a935ea457a905ea4c7a911ea4f3a91cea433a938ea463a908ea4d3a914ea413a930ea4) else (if j < 3664 then 0xffa91fea43fa93bea46fa90bea4dfa917ea41fa933ea44fa93dea477a90dea4e7a919ea4 else 0xd8e9163a418e9323a448e93d3a474e90d3a4e4e9193a424e9353a454e9053a4c4e9113a4)) else (if j < 3712 then (if j < 3696 then 0x11e9307a441e91f3a43ce91b3a42ce9173a41ce9133a4f8e91e3a438e93a3a468e90a3a4 else 0xe5e9197a425e9357a455e9057a4c5e9117a4f1e91c7a431e9387a461e9087a4d1e9147a4) else (if j < 3728 then 0x1de9137a4f9e91e7a439e93a7a469e90a7a4d9e9167a419e9327a449e93d7a475e90d7a4 else (if j < 3744 then 0x16e931ba446e93cba472e90cba4d2e914ba412e930ba442e91f7a43de91b7a42de9177a4 else 0x5ee907ba44ee93eba47ae90eba4dae916ba41ae932ba44ae93dba476e90dba4d6e915ba4)))) else (if j < 3824 then (if j < 3792 then (if j < 3776 then 0x17e931fa447e93cfa473e90cfa4e3e918fa423e934fa453e904fa4c3e910fa47ee90fba4 else 0xebe91afa42be936fa45be906fa4cbe912fa4f7e91dfa437e939fa467e909fa4d7e915fa4) else (if j < 3808 then 0xd439250e45439310e48439110e47fe90ffa46fe90bfa45fe907fa44fe93efa47be90efa4 else 0x78393a0e4a8391a0e4d839260e45839320e48839120e4f4392d0e47439390e4a439190e4)) else (if j < 3856 then (if j < 3840 then 0x8139104e4fc392f0e47c393b0e4ac391b0e4dc39270e45c39330e48c39130e4f8392e0e4 else 0xd539254e45539314e48539114e4f1392c4e47139384e4a139184e4d139244e45139304e4) else (if j < 3872 then 0x79393a4e4a9391a4e4d939264e45939324e48939124e4f5392d4e47539394e4a539194e4 else (if j < 3888 then 0x8239108e4fd392f4e47d393b4e4ad391b4e4dd39274e45d39334e48d39134e4f9392e4e4 else 0xd639258e45639318e48639118e4f2392c8e47239388e4a239188e4d239248e45239308e4)))))) else (if j < 4176 then (if j < 4032 then (if j < 3968 then (if j < 3936 then (if j < 3920 then 0x7a393a8e4aa391a8e4da39268e45a39328e48a39128e4f6392d8e47639398e4a639198e4 else 0x833910ce4fe392f8e47e393b8e4ae391b8e4de39278e45e39338e48e39138e4fa392e8e4) else (if j < 3952 then 0xe73929ce4673935ce4973915ce4c73921ce4473938ce4a33918ce4d33924ce4533930ce4 else 0x6f3937ce49f3917ce4cf3923ce44f393ace4ab391ace4db3926ce45b3932ce48b3912ce4)) else (if j < 4000 then (if j < 3984 then 0xa8791a1e42879321e48879121e4f4792d1e43479391e4a479091e4c479211e4ef392bce4 else 0xfc792f1e47c790f1e4ec792b1e46c790b1e4cc79231e44c793e1e4b8791e1e438793a1e4) else (if j < 4016 then 0xe579295e42579315e485793c5e4b1791c5e43179385e4a179185e42179305e48179105e4 else 0x8d79135e4f9792e5e479790e5e4e9792a5e469790a5e4c979225e449793d5e4b5790d5e4))) else (if j < 4096 then (if j < 4064 then (if j < 4048 then 0xe279289e46279089e4c279209e442793f5e4bd791f5e43d793b5e4ad791b5e42d79335e4 else 0x2a79329e48a79129e4f6792d9e43679399e4a679099e4c679219e4f2792c9e472790c9e4) else (if j < 4080 then 0x7e790f9e4ee792b9e46e790b9e4ce79239e44e793e9e4ba791e9e43a793a9e4aa791a9e4 else 0x8b7912de4e77929de4277931de4877938de4a37918de4237930de4837910de4fe792f9e4)) else (if j < 4128 then (if j < 4112 then 0x14b9312e484b9112e4ef792bde46f790bde4cf7923de44f793ade4ab791ade42b7932de4 else 0x5cb9072e4ccb9232e44cb93d2e4b4b91d2e434b9392e4a4b9192e424b9352e494b9152e4) else (if j < 4144 then 0x91b9146e411b9306e481b9106e4fcb92f2e47cb90f2e4ecb92b2e46cb90b2e4dcb9272e4 else (if j < 4160 then 0xd5b9256e455b9056e4c5b9216e445b93c6e4b1b91c6e431b9386e4a1b9186e421b9346e4 else 0x2db9376e49db9176e41db9336e48db9136e4f5b92d6e475b90d6e4e5b9296e465b9096e4))))) else (if j < 4320 then (if j < 4240 then (if j < 4208 then (if j < 4192 then 0x62b908ae4d2b924ae452b904ae4c2b920ae442b93f6e4bdb91f6e43db93b6e4adb91b6e4 else 0xa6b919ae426b935ae496b915ae416b931ae486b911ae4f2b92cae472b90cae4e2b928ae4) else (if j < 4224 then 0xeeb92bae46eb90bae4deb927ae45eb907ae4ceb923ae44eb93dae4b6b91dae436b939ae4 else 0x47b938ee4a3b918ee423b934ee493b914ee413b930ee483b910ee4feb92fae47eb90fae4)) else (if j < 4272 then (if j < 4256 then 0x9fb917ee41fb933ee48fb913ee4e7b929ee467b909ee4d7b925ee457b905ee4c7b921ee4 else 0xe4f9293e464f9093e4d4f9253e454f9053e4c4f9213e444f93bee4afb91bee42fb937ee4) else (if j < 4288 then 0x38f93a3e4a8f91a3e428f9363e498f9163e418f9323e488f9123e4f4f92d3e474f90d3e4 else (if j < 4304 then 0x81f9107e4bcf91f3e43cf92b3e46cf90b3e49cf9173e41cf9233e44cf93e3e4b8f91e3e4 else 0xc5f9217e445f93c7e4b1f91c7e431f9387e4a1f9187e421f9347e491f9147e411f9307e4)))) else (if j < 4384 then (if j < 4352 then (if j < 4336 then 0x19f9327e489f9127e4f5f92d7e475f90d7e4e5f9297e465f9097e4d5f9257e455f9057e4 else 0x9df9177e41df9237e44df93e7e4b9f91e7e439f93a7e4a9f91a7e429f9367e499f9167e4) else (if j < 4368 then 0xa2f918be422f934be492f914be412f930be482f910be4bdf91f7e43df92b7e46df90b7e4 else 0xe6f929be466f909be4d6f925be456f905be4c6f921be446f93cbe4b2f91cbe432f938be4)) else (if j < 4416 then (if j < 4400 then 0x3af93abe4aaf91abe42af936be49af916be41af932be48af912be4f6f92dbe476f90dbe4 else 0x83f910fe4bef91fbe43ef92bbe46ef90bbe49ef917be41ef923be44ef93ebe4baf91ebe4) else (if j < 4432 then 0xd7f925fe457f905fe4c7f921fe447f938fe4a3f918fe423f934fe493f914fe413f930fe4 else (if j < 4448 then 0x4ff93afe4abf91afe42bf936fe49bf916fe41bf932fe48bf912fe4e7f929fe467f909fe4 else 0x2bfe46ff90bfe49ff917fe41ff923fe4)))))))))
+def word (j : Nat) : Nat := (packed j >>> (18*(j%16)))%262144
+def caseAt (j : Nat) : Assigned :=
+  let w:=word j
+  [(33,⟨(w >>> 16)%4,Nat.mod_lt _ (by decide)⟩), (41,⟨(w >>> 14)%4,Nat.mod_lt _ (by decide)⟩), (34,⟨(w >>> 12)%4,Nat.mod_lt _ (by decide)⟩), (40,⟨(w >>> 10)%4,Nat.mod_lt _ (by decide)⟩), (35,⟨(w >>> 8)%4,Nat.mod_lt _ (by decide)⟩), (39,⟨(w >>> 6)%4,Nat.mod_lt _ (by decide)⟩), (36,⟨(w >>> 4)%4,Nat.mod_lt _ (by decide)⟩), (38,⟨(w >>> 2)%4,Nat.mod_lt _ (by decide)⟩), (37,⟨(w >>> 0)%4,Nat.mod_lt _ (by decide)⟩)]
+end FourAPCoverData
+
+open KardashevFourColors
+namespace FourAPSearch
+set_option maxRecDepth 60000
+set_option maxHeartbeats 0
+
+structure Marks where
+  rev : Nat
+  dbl : Nat
+  evenBits : Nat
+  oddBits : Nat
+def mark (p : Nat) : Marks :=
+  ⟨1 <<< (76-p),1 <<< (2*p),if p%2=0 then 1 <<< (p/2) else 0,if p%2=1 then 1 <<< (p/2) else 0⟩
+def join (a b : Marks) : Marks :=
+  ⟨a.rev ||| b.rev,a.dbl ||| b.dbl,a.evenBits ||| b.evenBits,a.oddBits ||| b.oddBits⟩
+def forbidden (m : Marks) (p : Nat) : Nat :=
+  ((m.rev <<< (2*p)) >>> 76) ||| (m.dbl >>> p) |||
+    ((if p%2=0 then m.evenBits else m.oddBits) <<< ((p+1)/2))
+
+/- The mark_good and join_good lemmas adapt the Apache-2.0 Green14.W_3_13 proof in lefttosolve2/open-math-agents, commit b7bbaa0a370b36a4b35ea5c2dacca00ade8f631c. -/
+def NoTriple (R : Nat → Prop) :=
+  ∀ a d, 0 < d → R a → R (a+d) → R (a+2*d) → False
+
+theorem distinct_terms {R : Nat → Prop} (hn : NoTriple R) {u v w : Nat}
+    (hu : R u) (hv : R v) (hw : R w) (he : u+w=2*v) (hne : u ≠ w) : False := by
+  rcases (show u < w ∨ w < u by omega) with h | h
+  · exact hn u (v-u) (by omega) hu (by simpa only [show u+(v-u)=v by omega] using hv)
+      (by simpa only [show u+2*(v-u)=w by omega] using hw)
+  · exact hn w (v-w) (by omega) hw (by simpa only [show w+(v-w)=v by omega] using hv)
+      (by simpa only [show w+2*(v-w)=u by omega] using hu)
+def Good (R : Nat → Prop) (s : Marks) :=
+  ∀ p t, R p → R t → t ≠ p → (forbidden s p).testBit t = false
+
+theorem mark_good {R : Nat → Prop} (hn : NoTriple R)
+    {q : Nat} (hq : R q) (hq' : q ≤ 76) : Good R (mark q) := by
+  intro p t hp ht hne
+  have h₁ : t+q ≠ 2*p := fun he =>
+    distinct_terms hn ht hp hq he (by rintro rfl; omega)
+  have h₂ : t+p ≠ 2*q := fun he => distinct_terms hn ht hq hp he hne
+  have h₃ : p+q ≠ 2*t := fun he =>
+    distinct_terms hn hp ht hq he (by rintro rfl; omega)
+  have single (x i : Nat) : (1 <<< x : Nat).testBit i = decide (x=i) := by
+    rw [Nat.shiftLeft_eq, Nat.one_mul, Nat.testBit_two_pow]
+  unfold forbidden mark
+  by_cases ep : p%2=0 <;> by_cases eqo : q%2=1 <;> by_cases eqe : q%2=0 <;>
+    simp only [ep, eqe, eqo, ite_true, ite_false, Nat.testBit_or, Nat.testBit_shiftRight, single,
+    Nat.testBit_shiftLeft, Nat.zero_testBit, Bool.or_eq_false_iff,
+    Bool.and_eq_false_imp, decide_eq_true_eq, decide_eq_false_iff_not]
+  all_goals (repeat' apply And.intro) <;> intros <;> first | trivial | omega | simp
+
+theorem join_good {R : Nat → Prop} {s u : Marks} (hs : Good R s) (hu : Good R u) :
+    Good R (join s u) := by
+  intro p t hp ht hn
+  have h₁ := hs p t hp ht hn
+  have h₂ := hu p t hp ht hn
+  unfold forbidden at *
+  unfold join
+  by_cases ep : p%2=0 <;> simp_all [Nat.testBit_or, Nat.testBit_shiftRight, Nat.testBit_shiftLeft]
+
+
+
+structure Slot where
+  marks : Marks
+  allowed : Nat
+structure State where
+  s0 : Slot
+  s1 : Slot
+  s2 : Slot
+  s3 : Slot
+  remaining : Nat
+
+def full : Nat := 0xfffffffffffffffffff
+def bit (p : Nat) : Nat := 1 <<< p
+def clear (a b : Nat) := a ^^^ (a &&& b)
+def update (p : Nat) (chosen slot : Digit) (v : Slot) : Slot :=
+  if chosen=slot then ⟨join v.marks (mark p),clear v.allowed (forbidden v.marks p) ||| bit p⟩
+  else ⟨v.marks,clear v.allowed (bit p)⟩
+def place (s : State) (p : Nat) (c : Digit) : State :=
+  ⟨update p c 0 s.s0,update p c 1 s.s1,update p c 2 s.s2,update p c 3 s.s3,clear s.remaining (bit p)⟩
+def get (s : State) (c : Digit) := if c=0 then s.s0 else if c=1 then s.s1 else if c=2 then s.s2 else s.s3
+def can (s : State) (p : Nat) (c : Digit) := (get s c).allowed.testBit p
+def root : State :=
+  let v : Slot:=⟨⟨0,0,0,0⟩,full⟩
+  ⟨v,v,v,v,full⟩
+def seed (p : Assigned) := p.foldr (fun q s=>place s q.1 q.2) root
+
+def nearest (m : Nat) : Nat :=
+  let left:=m%2^38
+  let right:=m >>> 38
+  let rp:=(right ^^^ (right-1)).log2
+  if left=0 then 38+rp else if right=0 then left.log2 else if 37-left.log2 ≤ rp then left.log2 else 38+rp
+
+def choose (s : State) : Nat :=
+  let a:=s.s0.allowed; let b:=s.s1.allowed; let c:=s.s2.allowed; let d:=s.s3.allowed
+  let ab:=a ||| b; let cd:=c ||| d; let ab2:=a &&& b; let cd2:=c &&& d
+  let zero:=clear s.remaining (ab ||| cd)
+  if zero != 0 then nearest zero else
+  let one:=clear s.remaining (ab2 ||| cd2 ||| (ab &&& cd))
+  if one != 0 then nearest one else
+  let two:=clear s.remaining ((ab2 &&& cd) ||| (cd2 &&& ab))
+  if two != 0 then nearest two else
+  let three:=clear s.remaining (ab2 &&& cd2)
+  if three != 0 then nearest three else nearest s.remaining
+
+def close : Nat→State→Bool
+  | 0,_=>false
+  | n+1,s=>
+    if s.remaining=0 then false else
+    let p:=choose s
+    if p<76 then
+      let branch:=fun c=> !(can s p c) || close n (place s p c)
+      branch 0 && branch 1 && branch 2 && branch 3
+    else false
+
+def Colored (c : Nat→Digit) (w : Digit) (i : Nat) := i<76 ∧ c i=w
+def Valid (c : Nat→Digit) (s : State) :=
+  ∀ w,Good (Colored c w) (get s w).marks ∧ ∀ i, Colored c w i → can s i w=true
+def Avoid (c : Nat→Digit) := ∀ w, NoTriple (Colored c w)
+def Closed (s : State) := ∀ c, Avoid c → ¬ Valid c s
+
+theorem bit_read (p i : Nat) : (bit p).testBit i = decide (p=i) := by
+  rw [bit,Nat.shiftLeft_eq,Nat.one_mul,Nat.testBit_two_pow]
+theorem read_clear {a b i : Nat} (yes : a.testBit i=true) (no : b.testBit i=false) :
+    (clear a b).testBit i=true := by simp [clear,Nat.testBit_xor,Nat.testBit_and,yes,no]
+theorem get_place (s : State) (p : Nat) (c w : Digit) :
+    get (place s p c) w=update p c w (get s w) := by fin_cases w <;> rfl
+
+theorem valid_place {c : Nat→Digit} {s p} (hc : Avoid c) (h : Valid c s) (hp : p<76) :
+    Valid c (place s p (c p)) := by
+  intro w
+  obtain ⟨hg,ha⟩:=h w
+  change Good _ (get (place s p (c p)) w).marks ∧ ∀ i, Colored c w i → (get (place s p (c p)) w).allowed.testBit i=true
+  rw [get_place]
+  by_cases eq:c p=w
+  · simp only [update,eq,ite_true]
+    refine ⟨join_good hg (mark_good (hc w) ⟨hp,eq⟩ (by omega)),?_⟩
+    intro i hi
+    rw [Nat.testBit_or,bit_read]
+    by_cases same : p=i
+    · simp [same]
+    · have no:=(hg p i ⟨hp,eq⟩ hi (Ne.symm same))
+      have old:=ha i hi
+      change (get s w).allowed.testBit i=true at old
+      simp [read_clear old no]
+  · simp only [update,eq,ite_false]
+    refine ⟨hg,?_⟩
+    intro i hi
+    have diff : p≠i := fun same=>eq (same ▸ hi.2)
+    exact read_clear (ha i hi) (by simp [bit_read,diff])
+
+theorem valid_root (c : Nat→Digit) : Valid c root := by
+  have every (i : Fin 76) : full.testBit i.val=true := by revert i;decide +kernel
+  intro w
+  have e : get root w=⟨⟨0,0,0,0⟩,full⟩ := by fin_cases w <;> rfl
+  constructor
+  · rw [e];intro p t hp ht hn; simp [forbidden]
+  · intro i hi;unfold can;rw [e];exact every ⟨i,hi.1⟩
+
+theorem valid_seed {c : Nat→Digit} {p : Assigned} (avoid : Avoid c) (agree : Agree c p)
+    (bounded : ∀ q∈p,q.1<76) : Valid c (seed p) := by
+  induction p with
+  | nil=>exact valid_root c
+  | cons hd tl ih=>
+    have tail := ih (fun q mem=>agree q (List.mem_cons_of_mem _ mem)) (fun q mem=>bounded q (List.mem_cons_of_mem _ mem))
+    have step := valid_place avoid tail (bounded hd List.mem_cons_self)
+    change Valid c (place (seed tl) hd.1 hd.2)
+    rwa [agree hd List.mem_cons_self] at step
+
+theorem sound {n s} (h : close n s=true) : Closed s := by
+  induction n generalizing s with
+  | zero=>contradiction
+  | succ n ih=>
+    intro c avoid valid
+    simp only [close] at h
+    split at h
+    · contradiction
+    split at h
+    next bound =>
+      let p:=choose s
+      have all (k : Digit) : (!(can s p k) || close n (place s p k))=true := by
+        obtain ⟨habc,hd⟩:=Bool.and_eq_true_iff.mp h
+        obtain ⟨hab,hc⟩:=Bool.and_eq_true_iff.mp habc
+        obtain ⟨ha,hb⟩:=Bool.and_eq_true_iff.mp hab
+        fin_cases k <;> first | exact ha | exact hb | exact hc | exact hd
+      have possible:= (valid (c p)).2 p ⟨bound,rfl⟩
+      have pass:=all (c p)
+      simp only [possible,Bool.not_true,Bool.false_or] at pass
+      exact ih pass c avoid (valid_place avoid valid bound)
+    next => contradiction
+
+theorem avoid_of_model {c : Nat→Digit} (model : ∀ r : Row,r.Valid order→KardashevFourColors.Holds c r.clause) : Avoid c := by
+  intro w a d hd h0 h1 h2
+  obtain ⟨_,mem,truth⟩:=model (.triple a d w) ⟨hd,h2.1⟩
+  obtain ⟨j,small,e⟩:=List.mem_map.mp mem
+  subst_vars
+  have small' : j<3 := List.mem_range.mp small
+  have eq : c (a+j*d)=w := by
+    rcases (show j=0 ∨ j=1 ∨ j=2 by omega) with h|h|h
+    · simpa [h] using h0.2
+    · simpa [h] using h1.2
+    · simpa [h] using h2.2
+  simp [val_at,eq] at truth
+
+theorem case_of_close (p : Assigned) (bound : ∀ q∈p,q.1<76) {n} (pass : close n (seed p)=true) :
+    ∀ c, (∀ r : Row,r.Valid order→KardashevFourColors.Holds c r.clause) → ¬Agree c p := by
+  intro c model agree
+  have avoid := avoid_of_model model
+  exact sound pass c avoid (valid_seed avoid agree bound)
+end FourAPSearch
+
+open KardashevFourColors FourAPSearch
+namespace FourAPSearch
+def Child (s : State) (p : Nat) (w : Digit) := can s p w=true → Closed (place s p w)
+theorem unused {s p w} (h : can s p w=false) : Child s p w := by
+  intro pass;rw [h] at pass;contradiction
+theorem promote {s p w} (h : Closed (place s p w)) : Child s p w := fun _=>h
+theorem by_position {s} (p : Nat) (hp : p<76) (h0 : Child s p 0) (h1 : Child s p 1)
+    (h2 : Child s p 2) (h3 : Child s p 3) : Closed s := by
+  intro c avoid valid
+  have all (w : Digit) : Child s p w := by fin_cases w <;> first | exact h0 | exact h1 | exact h2 | exact h3
+  exact all (c p) ((valid (c p)).2 p ⟨hp,rfl⟩) c avoid (valid_place avoid valid hp)
+theorem case_of_closed (p : Assigned) (bound : ∀ q∈p,q.1<76) (pass : Closed (seed p)) :
+    ∀ c,(∀ r : Row, r.Valid order→KardashevFourColors.Holds c r.clause)→¬Agree c p := by
+  intro c model agree
+  have avoid:=avoid_of_model model
+  exact pass c avoid (valid_seed avoid agree bound)
+end FourAPSearch
+
+open FourAPCover
+namespace FourAPCoverData
+def Region (a b : Nat) := ∀ i, a ≤ i → i < b → Ruled (caseAt i)
+theorem singleton {i} (h : Ruled (caseAt i)) : Region i (i+1) := by
+  intro j lo hi
+  have eq : j=i := by omega
+  exact eq ▸ h
+theorem region_join {a b c} (h : Region a b) (k : Region b c) : Region a c := by
+  intro i lo hi
+  by_cases e:i<b
+  · exact h i lo e
+  · exact k i (by omega) hi
+end FourAPCoverData
+end
+
+
+/-! ## The statements of cut proposal `0b8762a7-2aa4-47c5-97b8-6e1e5cae606c` (a cut of `vdw_4_3`), as kardashev filed them on 2026-12-02, from here to the next such heading or the end of the file.
+It was filed with no import line, and nothing of it is changed.
+sha256 of the text as filed: 042790b65f4ee352efe8b433c016033cae845080fd55f3b10b34003d44800817 -/
+abbrev Bounds.vdw43_center_cases.Statement := FourAPCover.Assumptions FourAPCoverData.caseAt
+abbrev Bounds.vdw43_center_sound.Statement :=
+  Bounds.vdw_2_3.Statement → Bounds.vdw_3_3.Statement → Bounds.vdw43_center_cases.Statement → Bounds.vdw_4_3.Statement
