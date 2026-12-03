@@ -123,6 +123,18 @@ elab "#statements_rest_only_on_permitted_axioms " ids:ident* : command => do
   Bounds.vdw25_b3.Statement
   Bounds.vdw25_b4.Statement
   Bounds.vdw25_b5.Statement
+  Bounds.vdw25_band_12.Statement
+  Bounds.vdw25_band_13.Statement
+  Bounds.vdw25_band_14.Statement
+  Bounds.vdw25_band_15.Statement
+  Bounds.vdw25_band_16.Statement
+  Bounds.vdw25_band_17.Statement
+  Bounds.vdw25_band_18.Statement
+  Bounds.vdw25_band_19.Statement
+  Bounds.vdw25_band_20.Statement
+  Bounds.vdw25_band_21.Statement
+  Bounds.vdw25_band_22.Statement
+  Bounds.vdw25_band_23.Statement
   Bounds.vdw25_band_24.Statement
   Bounds.vdw25_band_25.Statement
   Bounds.vdw25_band_26.Statement

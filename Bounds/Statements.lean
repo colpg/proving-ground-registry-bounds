@@ -1442,3 +1442,20 @@ sha256 of the text as filed: 042790b65f4ee352efe8b433c016033cae845080fd55f3b10b3
 abbrev Bounds.vdw43_center_cases.Statement := FourAPCover.Assumptions FourAPCoverData.caseAt
 abbrev Bounds.vdw43_center_sound.Statement :=
   Bounds.vdw_2_3.Statement → Bounds.vdw_3_3.Statement → Bounds.vdw43_center_cases.Statement → Bounds.vdw_4_3.Statement
+
+
+/-! ## The statements of cut proposal `4f978863-047a-4a8c-8306-d01df95cabf8` (a cut of `vdw25_section_01`), as kardashev filed them on 2026-12-03, from here to the next such heading or the end of the file.
+It was filed with no import line, and nothing of it is changed.
+sha256 of the text as filed: 6bacde37cf8a2cbbc0e1c06161b063a95032c7ca5f7b92ba3a787582a0d83984 -/
+abbrev Bounds.vdw25_band_12.Statement : Prop := WaerdenFront.Step WaerdenFront.front 25992 27712
+abbrev Bounds.vdw25_band_13.Statement : Prop := WaerdenFront.Step WaerdenFront.front 27712 29715
+abbrev Bounds.vdw25_band_14.Statement : Prop := WaerdenFront.Step WaerdenFront.front 29715 32179
+abbrev Bounds.vdw25_band_15.Statement : Prop := WaerdenFront.Step WaerdenFront.front 32179 34026
+abbrev Bounds.vdw25_band_16.Statement : Prop := WaerdenFront.Step WaerdenFront.front 34026 35734
+abbrev Bounds.vdw25_band_17.Statement : Prop := WaerdenFront.Step WaerdenFront.front 35734 37624
+abbrev Bounds.vdw25_band_18.Statement : Prop := WaerdenFront.Step WaerdenFront.front 37624 39487
+abbrev Bounds.vdw25_band_19.Statement : Prop := WaerdenFront.Step WaerdenFront.front 39487 41799
+abbrev Bounds.vdw25_band_20.Statement : Prop := WaerdenFront.Step WaerdenFront.front 41799 43549
+abbrev Bounds.vdw25_band_21.Statement : Prop := WaerdenFront.Step WaerdenFront.front 43549 45086
+abbrev Bounds.vdw25_band_22.Statement : Prop := WaerdenFront.Step WaerdenFront.front 45086 46878
+abbrev Bounds.vdw25_band_23.Statement : Prop := WaerdenFront.Step WaerdenFront.front 46878 48806
